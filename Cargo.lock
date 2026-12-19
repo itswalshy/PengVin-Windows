@@ -4703,6 +4703,9 @@ dependencies = [
 name = "pengvin-host"
 version = "0.3.0"
 dependencies = [
+ "libc",
+ "pengvin-probe",
+ "tracing",
  "windows-sys 0.61.2",
 ]
 

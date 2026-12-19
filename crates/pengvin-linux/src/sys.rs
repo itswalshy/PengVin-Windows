@@ -5,11 +5,7 @@ use std::io;
 use std::ops::Range;
 use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd};
 
-/// The calling thread's Linux tid. Async-signal-safe.
-pub fn tid() -> u32 {
-    // SAFETY: `gettid` takes no arguments and cannot fail.
-    unsafe { libc::syscall(libc::SYS_gettid) as u32 }
-}
+pub use pengvin_host::tid;
 
 pub fn page_size() -> usize {
     // SAFETY: `sysconf` takes an integer name and reads nothing else.

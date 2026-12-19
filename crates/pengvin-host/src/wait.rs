@@ -1,7 +1,7 @@
 //! Each object is one 32-bit word whose change can end a wait (an event set, a semaphore's
-//! count, a mutex's owner), so [`wait`] sleeps on all of their words at once with `futex_waitv`.
+//! count, a mutex's owner), so [`wait`] sleeps on all of their words at once through the host backend.
 //! A state change wakes as many sleepers of the word as can take (one for an auto-reset event,
-//! `n` for `n` semaphore units, every one for a manual-reset event). No wait allocates.
+//! `n` for `n` semaphore units, every one for a manual-reset event).
 
 use std::cell::Cell;
 use std::sync::OnceLock;
@@ -255,7 +255,7 @@ pub fn thread_id() -> u32 {
     }
     TID.with(|tid| {
         if tid.get() == 0 {
-            tid.set(crate::thread::tid());
+            tid.set(crate::tid());
         }
         tid.get()
     })
@@ -361,16 +361,9 @@ impl Waitable for Mutex {
 /// The most words one [`wait`] sleeps on: `futex_waitv`'s limit.
 pub const MAX_OBJECTS: usize = futex::MAX_WORDS;
 
-/// Whether this kernel can run [`wait`] on several words: it needs `futex_waitv`, Linux 5.16.
+/// Linux needs futex_waitv (5.16+). Windows uses a process-local queue.
 pub fn supported() -> Result<(), String> {
-    if futex::has_waitv() {
-        return Ok(());
-    }
-    let release = std::fs::read_to_string("/proc/sys/kernel/osrelease")
-        .map_or_else(|_| "unknown".to_owned(), |release| release.trim().to_owned());
-    Err(format!(
-        "Linux 5.16 or later is needed for futex_waitv, which waits on several objects at once; this kernel is {release}"
-    ))
+    futex::supported()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -392,7 +385,7 @@ pub enum Ended {
 /// Waits until one of `objects` can be taken (or, with `all`, every one of them), takes it (them)
 /// and says which; or until `alert` is ready, which it does not take (an alertable wait's queue);
 /// or until `timeout` passes (at once for a zero timeout). The objects are looked at before
-/// `alert`, so a ready object wins. At most [`MAX_OBJECTS`] words in all; nothing is allocated.
+/// `alert`, so a ready object wins. At most [`MAX_OBJECTS`] words in all.
 ///
 /// A wait on all takes the objects one by one and gives back what it took when one cannot be
 /// taken: another wait can see one of them taken for that moment, where Windows takes them at
@@ -411,7 +404,7 @@ pub enum Ended {
 /// the values it read: a net, see `standing::LOOK`.
 ///
 /// # Panics
-/// On more than one word, on a kernel without `futex_waitv`, which [`supported`] refuses at
+/// On more than one word, on a host without multi-word waits, which [`supported`] refuses at
 /// start; and on no objects or more than [`MAX_OBJECTS`] words.
 pub fn wait(
     objects: &[&dyn Waitable],
@@ -449,9 +442,9 @@ pub fn wait_named(
     if words == 1 {
         return wait_on::<1>(objects, names, all, None, timeout);
     }
-    static WAITV: OnceLock<bool> = OnceLock::new();
+    static MULTI: OnceLock<bool> = OnceLock::new();
     assert!(
-        *WAITV.get_or_init(futex::has_waitv),
+        *MULTI.get_or_init(|| supported().is_ok()),
         "{}",
         supported().err().unwrap_or_default()
     );
@@ -557,7 +550,7 @@ fn wait_on<const N: usize>(
             let woke = if sleeping == 1 {
                 futex::wait(word(on[0]), seen[on[0]], clock::Deadline::Monotonic(until))
             } else {
-                futex::wait_any(sleeping, |k| (word(on[k]), seen[on[k]]), Some(&clock::timespec(until)))
+                futex::wait_any(sleeping, |k| (word(on[k]), seen[on[k]]), until)
             };
             if woke != futex::Woke::TimedOut || deadline.is_some_and(|d| until >= d) {
                 break;
@@ -584,7 +577,7 @@ fn wait_on<const N: usize>(
                 if sleeping == 1 {
                     futex::wait(word(on[0]), now[0], clock::Deadline::Monotonic(grace));
                 } else {
-                    futex::wait_any(sleeping, |k| (word(on[k]), now[k]), Some(&clock::timespec(grace)));
+                    futex::wait_any(sleeping, |k| (word(on[k]), now[k]), grace);
                 }
                 let unchanged =
                     (0..sleeping).all(|k| word(on[k]).load(Ordering::Acquire) == now[k]);
@@ -669,6 +662,12 @@ pub(crate) mod tests {
 
     use super::*;
 
+    #[cfg(all(target_os = "linux", not(feature = "test-windows-waits")))]
+    use crate::futex_test::in_syscall;
+    #[cfg(any(windows, feature = "test-windows-waits"))]
+    use crate::futex::{asleep, asleep_on_several};
+
+    #[cfg(target_os = "linux")]
     /// Blocks every signal here: the collect tests signal every thread, which ends a futex sleep early.
     pub(super) fn no_signals() {
         // SAFETY: a zeroed set filled by `sigfillset`, then this thread's own mask.
@@ -679,37 +678,13 @@ pub(crate) mod tests {
         }
     }
 
-    /// Watches `/proc` until thread `tid` is in system call `nr`: no event says a thread went to sleep.
-    fn in_syscall(tid: u32, nr: libc::c_long, first: Option<usize>) {
-        let until = clock::monotonic() + Duration::from_secs(5);
-        let path = format!("/proc/self/task/{tid}/syscall");
-        let nr = nr.to_string();
-        let first = first.map(|at| format!("{at:#x}"));
-        loop {
-            let call = std::fs::read_to_string(&path).unwrap_or_default();
-            let mut fields = call.split(' ');
-            if fields.next() == Some(nr.as_str())
-                && first.as_deref().is_none_or(|at| fields.next() == Some(at))
-            {
-                return;
-            }
-            assert!(
-                clock::monotonic() < until,
-                "thread {tid} never slept in system call {nr}"
-            );
-            thread::yield_now();
-        }
-    }
-
+    #[cfg(all(target_os = "linux", not(feature = "test-windows-waits")))]
     /// Returns once thread `tid` sleeps in a futex wait on `word`.
     pub(crate) fn asleep(tid: u32, word: &AtomicU32) {
         in_syscall(tid, libc::SYS_futex, Some(word.as_ptr() as usize));
     }
 
-    pub(crate) fn asleep_on_some_futex(tid: u32) {
-        in_syscall(tid, libc::SYS_futex, None);
-    }
-
+    #[cfg(all(target_os = "linux", not(feature = "test-windows-waits")))]
     /// Returns once thread `tid` sleeps in `futex_waitv` (449), as a wait on several words does.
     pub(super) fn asleep_on_several(tid: u32) {
         in_syscall(tid, 449, None);
@@ -720,6 +695,7 @@ pub(crate) mod tests {
     ) -> (u32, thread::JoinHandle<T>) {
         let (tx, rx) = mpsc::channel();
         let handle = thread::spawn(move || {
+            #[cfg(target_os = "linux")]
             no_signals();
             tx.send(thread_id()).unwrap();
             wait()
@@ -890,12 +866,13 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn this_kernel_has_futex_waitv() {
+    fn the_host_can_sleep_on_multiple_words() {
         assert_eq!(supported(), Ok(()));
         let words = [AtomicU32::new(1), AtomicU32::new(2)];
-        let soon = clock::timespec(clock::monotonic() + Duration::from_millis(1));
+        let soon = clock::monotonic() + Duration::from_millis(1);
+        #[cfg(target_os = "linux")]
         no_signals();
-        let woke = futex::wait_any(2, |i| (&words[i], i as u32 + 1), Some(&soon));
+        let woke = futex::wait_any(2, |i| (&words[i], i as u32 + 1), soon);
         assert_eq!(woke, futex::Woke::TimedOut, "a wait on two words did not sleep");
     }
 
@@ -1102,6 +1079,7 @@ pub(crate) mod tests {
             mutex: Arc::new(Mutex::new(false)),
             first: AtomicBool::new(true),
         };
+        #[cfg(target_os = "linux")]
         no_signals();
         let got = wait(&[&m], false, None, Some(Duration::from_secs(2)));
         assert_eq!(

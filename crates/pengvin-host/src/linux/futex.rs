@@ -12,18 +12,8 @@ const SYS_FUTEX_WAITV: libc::c_long = 449;
 const FUTEX_32: u32 = 2;
 const FUTEX_WAITV_FLAGS: u32 = FUTEX_32 | libc::FUTEX_PRIVATE_FLAG as u32;
 
-pub(crate) const MAX_WORDS: usize = 128;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Woke {
-    /// A wake came.
-    Woken,
-    /// The word no longer held what was expected.
-    Again,
-    TimedOut,
-    /// A signal ended the wait.
-    Interrupted,
-}
+pub use crate::Woke;
+pub(crate) use crate::MAX_WORDS;
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -82,7 +72,7 @@ pub fn wait(word: &AtomicU32, expected: u32, deadline: Deadline) -> Woke {
 pub(crate) fn wait_any<'a>(
     count: usize,
     word: impl Fn(usize) -> (&'a AtomicU32, u32),
-    deadline: Option<&libc::timespec>,
+    deadline: std::time::Duration,
 ) -> Woke {
     let count = count.min(MAX_WORDS);
     let mut waiters = [NO_WAITER; MAX_WORDS];
@@ -95,7 +85,7 @@ pub(crate) fn wait_any<'a>(
             reserved: 0,
         };
     }
-    let timeout = deadline.map_or(ptr::null(), |d| d as *const libc::timespec);
+    let timeout = clock::timespec(deadline);
     // SAFETY: every `uaddr` is a live aligned u32 borrowed for the call; `timeout` is null or a
     // valid absolute timespec on `CLOCK_MONOTONIC`.
     result(unsafe {
@@ -104,7 +94,7 @@ pub(crate) fn wait_any<'a>(
             waiters.as_ptr(),
             count as u32,
             0u32,
-            timeout,
+            &raw const timeout,
             libc::CLOCK_MONOTONIC,
         )
     })
@@ -129,7 +119,7 @@ pub fn wake(word: &AtomicU32, n: u32) -> u32 {
 
 /// Whether this kernel has `futex_waitv` (Linux 5.16), asked with no words: a kernel that has it
 /// refuses that as invalid, one that does not as unknown.
-pub(crate) fn has_waitv() -> bool {
+fn has_waitv() -> bool {
     // SAFETY: no words and no timeout: nothing is read or written.
     let rc = unsafe {
         libc::syscall(
@@ -142,4 +132,13 @@ pub(crate) fn has_waitv() -> bool {
         )
     };
     !(rc < 0 && errno() == libc::ENOSYS)
+}
+
+pub(crate) fn supported() -> Result<(), String> {
+    if has_waitv() {
+        return Ok(());
+    }
+    let release = std::fs::read_to_string("/proc/sys/kernel/osrelease")
+        .map_or_else(|_| "unknown".to_owned(), |release| release.trim().to_owned());
+    Err(format!("Linux 5.16 or later is needed for futex_waitv, which waits on several objects at once; this kernel is {release}"))
 }

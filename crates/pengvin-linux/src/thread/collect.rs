@@ -628,7 +628,7 @@ mod tests {
     use std::thread;
 
     use super::*;
-    use crate::wait::tests::asleep;
+    use crate::futex_test::in_syscall;
     use crate::wait::{Event, Waitable};
 
     fn tid() -> i32 {
@@ -656,7 +656,7 @@ mod tests {
         };
         let tid = rx.recv().unwrap();
         for _ in 0..3 {
-            asleep(tid as u32, never.word());
+            in_syscall(tid as u32, libc::SYS_futex, Some(never.word().as_ptr() as usize));
             let threads = collect().unwrap();
             let t = threads.iter().find(|t| t.tid == tid).unwrap();
             assert_eq!(t.state, State::Answered, "the signal reached the thread");

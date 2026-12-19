@@ -1128,10 +1128,10 @@ fn a_read_is_the_bytes_or_the_first_page_that_is_not_readable() {
 
 /// Returns once thread `tid` sleeps on a futex with the table's lock free, so not on that lock.
 fn blocked(tid: u32) {
-    use crate::wait::tests::asleep_on_some_futex;
-    asleep_on_some_futex(tid);
+    use crate::futex_test::in_syscall;
+    in_syscall(tid, libc::SYS_futex, None);
     transact(|_| ());
-    asleep_on_some_futex(tid);
+    in_syscall(tid, libc::SYS_futex, None);
 }
 
 #[test]
