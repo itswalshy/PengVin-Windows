@@ -3,6 +3,9 @@ use pengvin_vulkan::*;
 use std::ffi::CStr;
 use std::ptr::{null, null_mut};
 
+#[path = "dispatch/readback.rs"]
+mod readback;
+
 struct Instance(VkInstance, VkInstanceFns);
 
 impl Instance {
@@ -84,7 +87,7 @@ impl Drop for Instance {
 
 #[test]
 #[ignore = "requires a Vulkan 1.3 ICD with synchronization2"]
-fn submit_and_wait_for_real_queue_fence() {
+fn clear_image_and_read_back_pixels() {
     let instance = Instance::new(&[]);
     let (physical, family) = instance
         .graphics_queues()
@@ -117,34 +120,17 @@ fn submit_and_wait_for_real_queue_fence() {
         pEnabledFeatures: null(),
     };
     let mut device = 0;
-    // SAFETY: request one queue from the selected family, then submit a fence-only
-    // batch to that queue. No commands or pending resources outlive the device.
+    // SAFETY: the device and its queue belong to this physical device and
+    // the instance outlives the transfer and all resources involved.
     unsafe {
         assert_eq!(
             (instance.1.create_device)(physical, &ci, null(), &mut device),
             VK_SUCCESS
         );
         let dev = VkDeviceFns::load(instance.1.get_device_proc_addr, device).unwrap();
-        let mut queue = 0;
-        (dev.get_device_queue)(device, family, 0, &mut queue);
-        let mut fence = 0;
-        let info = VkFenceCreateInfo {
-            sType: VK_STRUCTURE_TYPE_FENCE_CREATE_INFO,
-            pNext: null(),
-            flags: 0,
-        };
-        assert_eq!(
-            (dev.create_fence)(device, &info, null(), &mut fence),
-            VK_SUCCESS
-        );
-        assert_eq!((dev.queue_submit2)(queue, 0, null(), fence), VK_SUCCESS);
-        let result = (dev.wait_for_fences)(device, 1, &fence, VK_TRUE, 5_000_000_000);
-        if result != VK_SUCCESS {
-            (dev.device_wait_idle)(device);
-        }
-        (dev.destroy_fence)(device, fence, null());
-        (dev.destroy_device)(device, null());
-        assert_eq!(result, VK_SUCCESS);
+        let mut props = std::mem::zeroed();
+        (instance.1.get_physical_device_memory_properties)(physical, &mut props);
+        readback::check(device, dev, family, &props);
     }
 }
 
