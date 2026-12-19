@@ -904,6 +904,10 @@ typedef struct pengvin_screens_api {
 #define PENGVIN_PROGRAM_RUN_MOST_EXTRA 8u
 #define PENGVIN_PROGRAM_NETWORK 1u
 
+/* Windows uses HandleToLong and LongToHandle for the int32_t file and pipe
+   fields below. Borrow input only for this call. On success, each returned
+   read end is a unique kernel HANDLE owned by the caller. Use CloseHandle.
+   The input sentinel -1 still means no input. */
 typedef struct pengvin_program_run {
     uint32_t size; /* sizeof(pengvin_program_run_t) */
     uint32_t argc; /* the program, found on PATH, then its arguments */

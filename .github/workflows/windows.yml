@@ -8,6 +8,7 @@ on:
       - 'rust-toolchain.toml'
       - 'crates/pengvin-core/**'
       - 'crates/pengvin-formats/**'
+      - 'crates/pengvin-mod/**'
       - 'crates/pengvin-pe/**'
       - 'crates/pengvin-profile/**'
       - 'crates/pengvin-shader/**'
@@ -49,9 +50,9 @@ jobs:
         if: inputs.graphics
         shell: bash
         run: cargo test --locked -p pengvin-vulkan --test dispatch --config 'profile.dev.package."*".opt-level=0' -- --ignored --nocapture
-      - name: Test portable formats, PE handling and recorded profiles
+      - name: Test mod ABI, portable formats, PE handling and recorded profiles
         shell: bash
-        run: cargo test --locked -p pengvin-formats -p pengvin-pe -p pengvin-profile --lib --config 'profile.dev.package."*".opt-level=0'
+        run: cargo test --locked -p pengvin-mod -p pengvin-formats -p pengvin-pe -p pengvin-profile --lib --config 'profile.dev.package."*".opt-level=0'
       - name: Compile the shader suite for MSVC
         shell: bash
         run: cargo test --locked -p pengvin-shader --lib --no-run --config 'profile.dev.package."*".opt-level=0'

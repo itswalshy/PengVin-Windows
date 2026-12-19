@@ -7,6 +7,32 @@
 //! [`ProgramRun::NETWORK`], which only a mod whose `mod.toml` says `network = true` may do.
 
 use std::ffi::c_char;
+#[cfg(unix)]
+use std::os::fd::{AsRawFd, BorrowedFd as Input, FromRawFd, OwnedFd};
+#[cfg(windows)]
+use std::os::windows::io::{AsRawHandle, BorrowedHandle as Input, FromRawHandle, OwnedHandle};
+
+// The ABI stores kernel handles using Windows HandleToLong / LongToHandle
+// semantics. The low 32 bits are significant even for 64-bit processes.
+// These are never CRT file descriptors, which are local to a CRT instance.
+fn encode_input(input: Input<'_>) -> i32 {
+    #[cfg(unix)]
+    { input.as_raw_fd() }
+    #[cfg(windows)]
+    { input.as_raw_handle() as isize as i32 }
+}
+
+/// # Safety
+/// The caller transfers one unique, valid, open file or pipe read end.
+unsafe fn take_output(raw: i32) -> std::fs::File {
+    #[cfg(unix)]
+    // SAFETY: ownership of the descriptor is transferred by the caller.
+    let owned = unsafe { OwnedFd::from_raw_fd(raw) };
+    #[cfg(windows)]
+    // SAFETY: sign-extend the transferred kernel handle as LongToHandle does.
+    let owned = unsafe { OwnedHandle::from_raw_handle(raw as isize as *mut _) };
+    owned.into()
+}
 
 /// Raw C-ABI v1.4 table for programs.
 #[repr(C)]
@@ -101,11 +127,10 @@ impl Programs<'_> {
     pub fn start(
         &self,
         argv: &[&str],
-        input: Option<std::os::fd::BorrowedFd<'_>>,
+        input: Option<Input<'_>>,
         extra: usize,
         network: bool,
     ) -> std::io::Result<Started> {
-        use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
         let invalid = std::io::ErrorKind::InvalidInput;
         let args = argv
             .iter()
@@ -117,7 +142,7 @@ impl Programs<'_> {
             size: size_of::<ProgramRun>() as u32,
             argc: pointers.len() as u32,
             argv: pointers.as_ptr(),
-            input: input.map_or(-1, |fd| fd.as_raw_fd()),
+            input: input.map_or(-1, encode_input),
             extra: u32::try_from(extra).map_err(|e| std::io::Error::new(invalid, e))?,
             flags: if network { ProgramRun::NETWORK } else { 0 },
         };
@@ -134,7 +159,7 @@ impl Programs<'_> {
             return Err(std::io::Error::from_raw_os_error(errno));
         }
         // SAFETY: on 0 the host hands over these descriptors, open and owned by no one else.
-        let own = |fd: i32| std::fs::File::from(unsafe { OwnedFd::from_raw_fd(fd) });
+        let own = |raw| unsafe { take_output(raw) };
         Ok(Started {
             pid: started.pid,
             output: own(started.output),
@@ -144,5 +169,37 @@ impl Programs<'_> {
                 .map(|&fd| own(fd))
                 .collect(),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{Read, Write};
+    #[cfg(unix)]
+    use std::os::fd::{AsFd, IntoRawFd};
+    #[cfg(windows)]
+    use std::os::windows::io::{AsHandle, IntoRawHandle};
+
+    #[test]
+    fn program_pipe_survives_a_round_trip_through_the_abi() {
+        let (reader, mut writer) = std::io::pipe().unwrap();
+        writer.write_all(b"one").unwrap();
+        #[cfg(unix)]
+        let raw = encode_input(reader.as_fd());
+        #[cfg(windows)]
+        let raw = encode_input(reader.as_handle());
+        assert_ne!(raw, -1);
+        #[cfg(unix)]
+        assert_eq!(reader.into_raw_fd(), raw);
+        #[cfg(windows)]
+        assert_eq!(reader.into_raw_handle() as isize, raw as isize);
+        // SAFETY: into_raw transferred ownership of this live pipe end.
+        let mut file = unsafe { take_output(raw) };
+        writer.write_all(b"two").unwrap();
+        drop(writer);
+        let mut text = String::new();
+        file.read_to_string(&mut text).unwrap();
+        assert_eq!(text, "onetwo");
     }
 }
