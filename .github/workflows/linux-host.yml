@@ -1,0 +1,33 @@
+name: Linux host regressions
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/linux-host.yml'
+      - 'Cargo.*'
+      - 'rust-toolchain.toml'
+      - 'crates/pengvin-host/**'
+      - 'crates/pengvin-linux/**'
+      - 'crates/pengvin-probe/**'
+      - 'tests/support/futex.rs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_DEV_BUILD_OVERRIDE_OPT_LEVEL: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check shared host behavior and the Linux backend on a full kernel
+        run: cargo test --locked --lib -p pengvin-host -p pengvin-linux --config 'profile.dev.package."*".opt-level=0'
+      - name: Run the Windows wait algorithm against the same contracts
+        run: cargo test --locked --lib -p pengvin-host --features test-windows-waits --config 'profile.dev.package."*".opt-level=0'
