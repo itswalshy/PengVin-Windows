@@ -4829,6 +4829,7 @@ dependencies = [
  "pengvin-pe",
  "pengvin-probe",
  "pengvin-shader",
+ "pengvin-vulkan",
  "pengvin-win32",
  "serde",
  "sha2 0.10.9",
@@ -4836,6 +4837,13 @@ dependencies = [
  "tempfile",
  "tracing",
  "zlib-rs",
+]
+
+[[package]]
+name = "pengvin-vulkan"
+version = "0.3.0"
+dependencies = [
+ "libloading",
 ]
 
 [[package]]

@@ -500,7 +500,7 @@ impl VkContext {
         }
         VkError::check("vkCreateInstance", res)?;
 
-        let inst = VkInstanceFns::load(&lib, instance).map_err(VkError::Loader)?;
+        let inst = super::ffi::load_instance(&lib, instance).map_err(VkError::Loader)?;
 
         let (physical_device, props) = select_physical_device(instance, &inst).inspect_err(|_| unsafe {
             (inst.destroy_instance)(instance, std::ptr::null());
@@ -1594,7 +1594,7 @@ impl VkContext {
         }
         super::dlssg::device_made(dlssg_extensions);
 
-        let dev = VkDeviceFns::load(inst.get_device_proc_addr, device).map_err(|e| {
+        let dev = super::ffi::load_device(inst.get_device_proc_addr, device).map_err(|e| {
             unsafe { (inst.destroy_instance)(instance, std::ptr::null()) };
             VkError::Loader(e)
         })?;
@@ -3092,7 +3092,7 @@ pub fn adapters() -> Vec<Adapter> {
     if unsafe { create_instance(&info, std::ptr::null(), &mut instance) } != VK_SUCCESS {
         return Vec::new();
     }
-    let Ok(inst) = VkInstanceFns::load(&lib, instance) else { return Vec::new() };
+    let Ok(inst) = super::ffi::load_instance(&lib, instance) else { return Vec::new() };
     let mut count = 0u32;
     unsafe { (inst.enumerate_physical_devices)(instance, &mut count, std::ptr::null_mut()) };
     let mut devices = vec![0usize; count as usize];

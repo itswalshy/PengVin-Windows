@@ -124,7 +124,7 @@ fn probe_wayland_mailbox_uncached() -> bool {
         return false;
     }
     let result = (|| {
-        let inst = VkInstanceFns::load(&lib, instance).ok()?;
+        let inst = super::ffi::load_instance(&lib, instance).ok()?;
         let create_surface = inst.create_wayland_surface_khr?;
         let destroy_surface = inst.destroy_surface_khr?;
         let get_modes = inst.get_physical_device_surface_present_modes_khr?;
