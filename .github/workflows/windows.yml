@@ -1,0 +1,38 @@
+name: Windows host
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'Cargo.*'
+      - 'rust-toolchain.toml'
+      - 'crates/pengvin-host/**'
+      - 'crates/pengvin-gui/**'
+      - 'crates/pengvin-probe/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_DEV_BUILD_OVERRIDE_OPT_LEVEL: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Use the pinned toolchain
+        run: rustup show active-toolchain
+      - name: Exercise Windows clocks, waits, memory and input
+        run: cargo test --locked -p pengvin-host --lib
+      - name: Test launcher navigation and build the desktop lifecycle test
+        shell: bash
+        run: |
+          set -eo pipefail
+          cargo test --locked -p pengvin-gui --lib --config 'profile.dev.package."*".opt-level=0'
+          cargo test --locked -p pengvin-gui --test native_controller --no-run --config 'profile.dev.package."*".opt-level=0'
