@@ -76,7 +76,7 @@ pub fn submitting() -> Submitting {
 const WHO: [&str; 4] = ["title_submit", "title", "other_submit", "other"];
 
 pub(crate) fn who() -> usize {
-    use pengvin_linux::thread::{Class, current_class};
+    use crate::host_thread::{Class, current_class};
     let title = matches!(
         current_class(),
         Some(Class::Title { .. } | Class::TitleRecording)

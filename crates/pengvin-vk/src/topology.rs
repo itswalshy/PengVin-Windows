@@ -6,7 +6,7 @@ use pengvin_host::cpu::{CpuSet, Placement, Why};
 use pengvin_host::cpu;
 #[cfg(not(windows))]
 use pengvin_linux::cpu;
-use pengvin_linux::thread::Class;
+use crate::host_thread::Class;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -124,7 +124,7 @@ pub fn worker_cpus() -> Option<CpuSet> {
 }
 
 pub fn pin_background_worker() {
-    let Some(cpus) = plan().ours(pengvin_linux::thread::current_class()) else {
+    let Some(cpus) = plan().ours(crate::host_thread::current_class()) else {
         return;
     };
     if let Err(e) = cpu::pin_current(&cpus) {

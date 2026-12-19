@@ -334,7 +334,7 @@ fn start() -> Option<Probe> {
         }
     };
     let (closed, receiver) = channel();
-    let spawned = pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Background, "pengvin-card-stamps", 0, move || read(receiver));
+    let spawned = crate::host_thread::spawn(crate::host_thread::Class::Background, "pengvin-card-stamps", 0, move || read(receiver));
     if let Err(why) = spawned {
         match stamper {
             Stamper::Driver { stamps, .. } => {

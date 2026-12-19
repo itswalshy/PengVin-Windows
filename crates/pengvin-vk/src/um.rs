@@ -936,7 +936,7 @@ fn loaded() -> &'static Result<Um, String> {
     let um = UM.get_or_init(load);
     if um.is_ok() {
         RESIDENCY.call_once(|| {
-            if let Err(why) = pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Io, "title memory residency", 0, || {
+            if let Err(why) = crate::host_thread::spawn(crate::host_thread::Class::Io, "title memory residency", 0, || {
                 crate::topology::pin_background_worker();
                 residency();
             })

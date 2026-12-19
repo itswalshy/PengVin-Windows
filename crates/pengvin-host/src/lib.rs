@@ -4,6 +4,7 @@ pub mod mem;
 #[cfg(any(windows, test))]
 pub mod xinput;
 
+pub mod thread;
 pub mod wait;
 pub mod work_pool;
 

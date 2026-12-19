@@ -1,5 +1,10 @@
 #![recursion_limit = "256"]
 
+#[cfg(windows)]
+use pengvin_host::thread as host_thread;
+#[cfg(not(windows))]
+use pengvin_linux::thread as host_thread;
+
 pub mod console;
 pub mod console_side;
 pub mod cpu_only;

@@ -1631,7 +1631,7 @@ fn heap(ctx: &'static VkContext) -> &'static Heap {
         if unsafe { libc::atexit(stop_tending) } != 0 {
             tracing::warn!("image memory: no exit hook; image blocks grow on the threads that need them");
         } else if let Some(init_guard) = EXIT_GATE.try_enter() {
-            match pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Io, "image memory", 0, || {
+            match crate::host_thread::spawn(crate::host_thread::Class::Io, "image memory", 0, || {
                 crate::topology::pin_background_worker();
                 tend();
             }) {
@@ -1801,7 +1801,7 @@ fn zero_worker() -> Option<&'static (Mutex<ZeroQueue>, Condvar)> {
             }),
             Condvar::new(),
         )));
-        let spawned = pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Io, "image zero", 0, move || {
+        let spawned = crate::host_thread::spawn(crate::host_thread::Class::Io, "image zero", 0, move || {
             crate::topology::pin_background_worker();
             loop {
             let run = {
@@ -2926,7 +2926,7 @@ impl Heap {
                     return;
                 };
                 locked(lock).growing += 1;
-                let grower = pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Io, "image memory grower", 0, move || {
+                let grower = crate::host_thread::spawn(crate::host_thread::Class::Io, "image memory grower", 0, move || {
                     let _guard = guard.bind_current_thread();
                     self.grow(kind);
                 });

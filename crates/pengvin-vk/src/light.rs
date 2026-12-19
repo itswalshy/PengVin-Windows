@@ -304,8 +304,8 @@ pub fn install(history: bool, deliver: fn(Batch) -> bool) -> std::io::Result<()>
         return Ok(());
     }
     ORIGIN.store(monotonic_ns(), Relaxed);
-    pengvin_linux::thread::spawn(
-        pengvin_linux::thread::Class::Background,
+    crate::host_thread::spawn(
+        crate::host_thread::Class::Background,
         "pv-light",
         0,
         move || {

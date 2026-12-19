@@ -412,7 +412,7 @@ pub(super) fn asked_domain(device: &[i32], offered: &[(i32, u64)]) -> Option<(i3
 /// cannot read beside `CLOCK_MONOTONIC` ([`readable_beside_monotonic`]), and a reading off by more than [`CALIBRATED_MOST`].
 fn on_host(ctx: &VkContext, swapchain: VkSwapchainKHR, offered: &[(i32, u64)], domain: i32, domain_id: u64, time: u64) -> Option<Instant> {
     let monotonic = scanout_ns(ctx, swapchain, offered, domain, domain_id, time)?;
-    let (instant, monotonic_now) = (Instant::now(), pengvin_linux::clock::monotonic());
+    let (instant, monotonic_now) = (Instant::now(), pengvin_host::clock::monotonic());
     placed(Duration::from_nanos(monotonic), monotonic_now, instant)
 }
 
@@ -545,7 +545,7 @@ pub(crate) fn queued(ctx: &'static VkContext, swapchain: VkSwapchainKHR, id: u64
 fn start() {
     static STARTED: std::sync::Once = std::sync::Once::new();
     STARTED.call_once(|| {
-        let spawned = pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Present, "pengvin-shown", 0, || {
+        let spawned = crate::host_thread::spawn(crate::host_thread::Class::Present, "pengvin-shown", 0, || {
             crate::topology::pin_background_worker();
             loop {
                 let q = {

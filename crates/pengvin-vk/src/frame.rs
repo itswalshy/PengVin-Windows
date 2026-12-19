@@ -379,7 +379,7 @@ pub fn stale_present_results() -> u64 {
 }
 
 pub fn monotonic_ns() -> u64 {
-    pengvin_linux::clock::monotonic().as_nanos() as u64
+    pengvin_host::clock::monotonic().as_nanos() as u64
 }
 
 fn present_sampler() -> pengvin_probe::MutexGuard<'static, Option<ChildSampler>> {

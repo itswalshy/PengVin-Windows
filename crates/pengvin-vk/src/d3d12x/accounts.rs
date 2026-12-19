@@ -369,7 +369,7 @@ pub struct Aside<T> {
 impl<T: Send + 'static> Aside<T> {
     pub fn new(name: &str, mut work: impl FnMut(T) + Send + 'static) -> Option<Self> {
         let (send, take) = std::sync::mpsc::sync_channel::<T>(1);
-        pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Background, name, 0, move || take.iter().for_each(&mut work))
+        crate::host_thread::spawn(crate::host_thread::Class::Background, name, 0, move || take.iter().for_each(&mut work))
             .ok()?;
         Some(Self { send })
     }
@@ -409,7 +409,7 @@ impl Clock {
         let (stop, stopped) = std::sync::mpsc::channel();
         #[cfg(test)]
         let dispatch = tracing::dispatcher::get_default(Clone::clone);
-        pengvin_linux::thread::spawn(pengvin_linux::thread::Class::Background, "card memory", 0, move || {
+        crate::host_thread::spawn(crate::host_thread::Class::Background, "card memory", 0, move || {
             #[cfg(test)]
             let _guard = tracing::dispatcher::set_default(&dispatch);
             while stopped.recv_timeout(every) == Err(std::sync::mpsc::RecvTimeoutError::Timeout) {
@@ -542,14 +542,14 @@ pub(crate) struct CpuThread {
 /// The title's description, else the host's registration; a title thread it named nothing stays empty.
 fn thread_name(
     description: Option<String>,
-    class: Option<pengvin_linux::thread::Class>,
+    class: Option<crate::host_thread::Class>,
     registered: Option<&str>,
     comm: &str,
 ) -> String {
     if let Some(description) = description {
         return description;
     }
-    if matches!(class, Some(pengvin_linux::thread::Class::Title { .. })) {
+    if matches!(class, Some(crate::host_thread::Class::Title { .. })) {
         return String::new();
     }
     registered.filter(|name| !name.is_empty()).unwrap_or(comm).to_owned()
@@ -630,8 +630,8 @@ impl CpuSampler {
                 if used == 0 {
                     continue;
                 }
-                use pengvin_linux::thread::Class;
-                let slot = match pengvin_linux::thread::info(tid).map(|t| t.class) {
+                use crate::host_thread::Class;
+                let slot = match crate::host_thread::info(tid).map(|t| t.class) {
                     Some(Class::Title { .. }) => 0,
                     Some(Class::TitleRecording) => 1,
                     Some(Class::Present) => 2,
@@ -681,7 +681,7 @@ impl CpuSampler {
         }).collect();
         hot.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
         let threads = hot.into_iter().take(3).map(|(tid, used)| {
-            let info = pengvin_linux::thread::info(tid);
+            let info = crate::host_thread::info(tid);
             let class = info.as_ref().map(|info| info.class);
             let name = thread_name(
                 pengvin_win32::thread::description_for_tid(tid),
@@ -910,7 +910,7 @@ mod cpu_tests {
 
     #[test]
     fn a_title_thread_the_title_named_shows_that_name_instead_of_its_placeholder() {
-        use pengvin_linux::thread::Class;
+        use crate::host_thread::Class;
         let title = Some(Class::Title { priority: 0 });
         assert_eq!(thread_name(None, title, Some("title thread"), "title thread"), "");
         assert_eq!(
@@ -921,7 +921,7 @@ mod cpu_tests {
 
     #[test]
     fn a_host_thread_keeps_its_registration_name_and_an_unregistered_one_its_comm() {
-        use pengvin_linux::thread::Class;
+        use crate::host_thread::Class;
         let present = Some(Class::Present);
         assert_eq!(thread_name(None, present, Some("present (clock)"), "comm"), "present (clock)");
         assert_eq!(thread_name(None, None, None, "amdgpu_cs"), "amdgpu_cs");
