@@ -62,3 +62,7 @@ pub enum Woke {
     /// A signal ended the wait.
     Interrupted,
 }
+
+#[cfg(windows)]
+#[path = "windows/window.rs"]
+pub mod window;

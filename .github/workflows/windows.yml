@@ -10,7 +10,13 @@ on:
       - 'crates/pengvin-host/**'
       - 'crates/pengvin-gui/**'
       - 'crates/pengvin-probe/**'
+      - 'crates/pengvin-vulkan/**'
   workflow_dispatch:
+    inputs:
+      graphics:
+        description: Run native Vulkan tests (requires a Windows Vulkan 1.3 driver)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -31,7 +37,14 @@ jobs:
         run: rustup show active-toolchain
       - name: Test native host services, adapter metadata and known folders
         shell: bash
-        run: cargo test --locked -p pengvin-core -p pengvin-host --lib --config 'profile.dev.package."*".opt-level=0'
+        run: cargo test --locked -p pengvin-core -p pengvin-host -p pengvin-vulkan --lib --config 'profile.dev.package."*".opt-level=0'
+      - name: Build the Win32 Vulkan integration tests
+        shell: bash
+        run: cargo test --locked -p pengvin-vulkan --test dispatch --no-run --config 'profile.dev.package."*".opt-level=0'
+      - name: Check Vulkan queue and Win32 presentation support
+        if: inputs.graphics
+        shell: bash
+        run: cargo test --locked -p pengvin-vulkan --test dispatch --config 'profile.dev.package."*".opt-level=0' -- --ignored --nocapture
       - name: Test launcher navigation and build the desktop lifecycle test
         shell: bash
         run: |

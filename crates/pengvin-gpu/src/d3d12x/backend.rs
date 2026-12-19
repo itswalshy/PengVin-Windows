@@ -3178,6 +3178,8 @@ impl VkBackend {
         {
             static REFUSED: AtomicUsize = AtomicUsize::new(0);
             let (key, kind) = match native {
+                #[cfg(windows)]
+                pengvin_win32::window::NativeWindow::Win32 { window, .. } => (window as usize, "Win32"),
                 pengvin_win32::window::NativeWindow::Wayland { surface, .. } => (surface as usize, "Wayland"),
                 pengvin_win32::window::NativeWindow::X11 { window, .. } => (window as usize, "X11"),
             };

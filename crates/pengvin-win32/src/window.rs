@@ -39,6 +39,11 @@ static CLASSES: Mutex<Vec<Class>> = Mutex::new(Vec::new());
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NativeWindow {
+    #[cfg(windows)]
+    Win32 {
+        module: *mut c_void,
+        window: *mut c_void,
+    },
     Wayland {
         display: *mut c_void,
         surface: *mut c_void,
@@ -239,6 +244,15 @@ pub fn title_window() -> Option<NativeWindow> {
 }
 
 /// A window or surface of the display, not the title's, for `f` to ask a Vulkan surface of it what it offers.
+#[cfg(windows)]
+pub fn with_probe_surface<R>(f: impl FnOnce(NativeWindow) -> R) -> Option<R> {
+    let probe = pengvin_host::window::ProbeWindow::new()
+        .map_err(|error| tracing::warn!(%error, "no Win32 probe window")).ok()?;
+    let (module, window) = probe.handles();
+    Some(f(NativeWindow::Win32 { module, window }))
+}
+
+#[cfg(not(windows))]
 pub fn with_probe_surface<R>(f: impl FnOnce(NativeWindow) -> R) -> Option<R> {
     let made = match display().ok()? {
         DisplayServer::Wayland(d) => d.with_bare_surface(|surface| {

@@ -147,3 +147,30 @@ fn submit_and_wait_for_real_queue_fence() {
         assert_eq!(result, VK_SUCCESS);
     }
 }
+
+#[cfg(windows)]
+#[test]
+#[ignore = "requires a native Windows desktop and a Vulkan 1.3 driver"]
+fn win32_surface_has_present_queue() {
+    let window = pengvin_host::window::ProbeWindow::new().unwrap();
+    let (module, hwnd) = window.handles();
+    let instance = Instance::new(&[c"VK_KHR_surface", WIN32_SURFACE_EXTENSION]);
+    let queues = instance.graphics_queues();
+    let check = instance.1.get_physical_device_surface_support_khr.unwrap();
+    let destroy = instance.1.destroy_surface_khr.unwrap();
+    // SAFETY: the native window and instance outlive the surface. All queue
+    // family indices were obtained from this instance's physical devices.
+    let supported = unsafe {
+        let surface = instance.1.win32_surface(instance.0, module, hwnd).unwrap();
+        let found = queues.into_iter().any(|(physical, family)| {
+            let mut present = 0;
+            check(physical, family, surface, &mut present) == VK_SUCCESS && present == VK_TRUE
+        });
+        destroy(instance.0, surface, null());
+        found
+    };
+    assert!(
+        supported,
+        "no graphics queue supports presentation to the HWND"
+    );
+}

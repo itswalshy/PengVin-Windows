@@ -3217,6 +3217,8 @@ pub type PFN_vkGetPastPresentationTimingEXT = unsafe extern "system" fn(
 ) -> VkResult;
 
 
+mod win32;
+pub use win32::*;
 mod loader;
 pub use loader::VulkanLibrary;
 
@@ -3259,6 +3261,7 @@ pub struct VkInstanceFns {
     pub create_device: PFN_vkCreateDevice,
     pub get_device_proc_addr: PFN_vkGetDeviceProcAddr,
     pub destroy_surface_khr: Option<PFN_vkDestroySurfaceKHR>,
+    pub create_win32_surface_khr: Option<PFN_vkCreateWin32SurfaceKHR>,
     pub create_xcb_surface_khr: Option<PFN_vkCreateXcbSurfaceKHR>,
     pub create_wayland_surface_khr: Option<PFN_vkCreateWaylandSurfaceKHR>,
     pub get_physical_device_surface_support_khr: Option<PFN_vkGetPhysicalDeviceSurfaceSupportKHR>,
@@ -3302,6 +3305,7 @@ impl VkInstanceFns {
             create_device: req!(c"vkCreateDevice"),
             get_device_proc_addr: req!(c"vkGetDeviceProcAddr"),
             destroy_surface_khr: opt!(c"vkDestroySurfaceKHR"),
+            create_win32_surface_khr: opt!(c"vkCreateWin32SurfaceKHR"),
             create_xcb_surface_khr: opt!(c"vkCreateXcbSurfaceKHR"),
             create_wayland_surface_khr: opt!(c"vkCreateWaylandSurfaceKHR"),
             get_physical_device_surface_support_khr: opt!(

@@ -272,6 +272,12 @@ impl Surface {
         let wayland = matches!(window, NativeWindow::Wayland { .. });
         let mut handle = VK_NULL_HANDLE;
         match window {
+            #[cfg(windows)]
+            NativeWindow::Win32 { module, window } => {
+                // SAFETY: the host owns the window for the duration of the probe or presenter.
+                handle = unsafe { ctx.inst.win32_surface(ctx.instance, module, window) }
+                    .map_err(|status| VkError::Vulkan("vkCreateWin32SurfaceKHR", status))?;
+            }
             NativeWindow::Wayland { display, surface } => {
                 let create = ctx.inst.create_wayland_surface_khr.ok_or_else(|| {
                     VkError::Unsupported("VK_KHR_wayland_surface not enabled on VkInstance".into())

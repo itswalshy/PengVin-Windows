@@ -449,6 +449,10 @@ impl VkContext {
         if hdr10_colorspace {
             enabled_inst_exts.push(c"VK_EXT_swapchain_colorspace".as_ptr());
         }
+        #[cfg(windows)]
+        if has_surface && avail_inst_exts.contains("VK_KHR_win32_surface") {
+            enabled_inst_exts.push(WIN32_SURFACE_EXTENSION.as_ptr());
+        }
         if has_surface && avail_inst_exts.contains("VK_KHR_xcb_surface") {
             enabled_inst_exts.push(c"VK_KHR_xcb_surface".as_ptr());
         }

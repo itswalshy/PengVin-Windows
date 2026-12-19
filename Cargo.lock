@@ -4844,6 +4844,7 @@ name = "pengvin-vulkan"
 version = "0.3.0"
 dependencies = [
  "libloading",
+ "pengvin-host",
 ]
 
 [[package]]
@@ -4854,6 +4855,7 @@ dependencies = [
  "image",
  "libc",
  "pengvin-core",
+ "pengvin-host",
  "pengvin-linux",
  "pengvin-probe",
  "serde",
