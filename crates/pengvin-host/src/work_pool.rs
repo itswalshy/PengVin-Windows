@@ -1,3 +1,4 @@
+use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Condvar, LazyLock, Mutex};
 
@@ -44,6 +45,27 @@ impl WorkPool {
             work(0);
             return;
         }
+        // A worker must always decrement remaining. The caller must also
+        // join every worker before the borrowed closure can go out of scope.
+        // Keep all payloads until the join, even if several jobs panic.
+        let failures = Mutex::new(Vec::new());
+        self.dispatch_joined(active, &|tid| {
+            if let Err(payload) = catch_unwind(AssertUnwindSafe(|| work(tid))) {
+                failures
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .push(payload);
+            }
+        });
+        let mut failures = failures.into_inner().unwrap_or_else(|e| e.into_inner());
+        if let Some(payload) = failures.pop() {
+            drop(failures);
+            resume_unwind(payload);
+        }
+    }
+
+    fn dispatch_joined<F: Fn(usize) + Sync>(&self, active: usize, work: &F) {
+        let active_workers = active - 1;
         unsafe fn invoke<F: Fn(usize) + Sync>(data: *const (), tid: usize) {
             // SAFETY: `data` points to a live `&F` owned by `dispatch` until all workers return.
             let f = unsafe { &*data.cast::<F>() };
@@ -55,7 +77,9 @@ impl WorkPool {
             data: (work as *const F).cast(),
             active,
         };
-        self.shared.remaining.store(active_workers, Ordering::Release);
+        self.shared
+            .remaining
+            .store(active_workers, Ordering::Release);
         {
             let mut state = self.shared.state.lock().unwrap_or_else(|e| e.into_inner());
             state.generation = state.generation.wrapping_add(1);
@@ -72,7 +96,11 @@ impl WorkPool {
         }
         let mut state = self.shared.state.lock().unwrap_or_else(|e| e.into_inner());
         while self.shared.remaining.load(Ordering::Acquire) != 0 {
-            state = self.shared.done.wait(state).unwrap_or_else(|e| e.into_inner());
+            state = self
+                .shared
+                .done
+                .wait(state)
+                .unwrap_or_else(|e| e.into_inner());
         }
         state.task = None;
     }
@@ -85,8 +113,12 @@ static POOL: LazyLock<WorkPool> = LazyLock::new(|| {
         .map(|n| n.get())
         .unwrap_or(1)
         / 2)
-        .clamp(1, MAX_THREADS)
+    .clamp(1, MAX_THREADS)
         - 1;
+    start_pool(max_workers)
+});
+
+fn start_pool(max_workers: usize) -> WorkPool {
     let shared: &'static Shared = Box::leak(Box::new(Shared {
         state: Mutex::new(State {
             generation: 0,
@@ -139,7 +171,7 @@ static POOL: LazyLock<WorkPool> = LazyLock::new(|| {
         threads,
         shared,
     }
-});
+}
 
 /// Total threads available in the shared feed/scan pool (caller + spawned background workers).
 pub fn threads() -> usize {
@@ -158,26 +190,39 @@ mod tests {
 
     #[test]
     fn single_thread_pool_runs_inline_without_workers() {
-        let shared: &'static Shared = Box::leak(Box::new(Shared {
-            state: Mutex::new(State {
-                generation: 0,
-                task: None,
-            }),
-            wake: Condvar::new(),
-            done: Condvar::new(),
-            remaining: AtomicUsize::new(0),
-        }));
-        let pool = WorkPool {
-            dispatch_lock: Mutex::new(()),
-            threads: 1,
-            shared,
-        };
+        let pool = start_pool(0);
         let ran = AtomicUsize::new(0);
         pool.dispatch(4, &|tid| {
             assert_eq!(tid, 0);
             ran.fetch_add(1, Ordering::Relaxed);
         });
         assert_eq!(ran.load(Ordering::Relaxed), 1);
+    }
+
+    #[test]
+    fn panics_join_borrowed_work_and_leave_workers_available() {
+        let pool = start_pool(2);
+        assert_eq!(pool.threads, 3);
+        for fail_mask in [1, 2, 7] {
+            let hits = AtomicUsize::new(0);
+            let result = catch_unwind(|| {
+                pool.dispatch(3, &|tid| {
+                    hits.fetch_or(1 << tid, Ordering::Relaxed);
+                    if fail_mask & (1 << tid) != 0 {
+                        panic!("job failed");
+                    }
+                });
+            });
+            assert_eq!(
+                result.unwrap_err().downcast_ref::<&str>(),
+                Some(&"job failed")
+            );
+            assert_eq!(hits.swap(0, Ordering::Relaxed), 7);
+            pool.dispatch(3, &|tid| {
+                hits.fetch_or(1 << tid, Ordering::Relaxed);
+            });
+            assert_eq!(hits.load(Ordering::Relaxed), 7);
+        }
     }
 
     #[test]
