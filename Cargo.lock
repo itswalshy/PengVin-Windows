@@ -4794,12 +4794,15 @@ dependencies = [
  "iced-x86",
  "libc",
  "libdeflater",
+ "memmap2",
  "object",
  "pengvin-linux",
  "pengvin-loader",
  "pengvin-probe",
  "rustc-demangle",
  "serde_json",
+ "tempfile",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

@@ -7,7 +7,14 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_System_Threading"] }
+
 [dependencies]
+memmap2 = "0.9.12"
 libdeflater.workspace = true
 libc.workspace = true
 serde_json.workspace = true

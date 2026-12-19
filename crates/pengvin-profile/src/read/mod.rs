@@ -1,3 +1,4 @@
+mod recorded_calls;
 pub mod blocked;
 pub mod card;
 pub mod cardview;

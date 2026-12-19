@@ -1,3 +1,4 @@
+#[cfg(not(windows))]
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
@@ -116,11 +117,24 @@ const NO_ANSWER: &str = "000";
 
 #[derive(Default)]
 pub struct Downloads {
+    #[cfg(not(windows))]
     running: Mutex<Vec<u32>>,
+    #[cfg(windows)]
+    running: Mutex<Vec<std::process::Child>>,
     closed: AtomicBool,
 }
 
 impl Downloads {
+    #[cfg(windows)]
+    pub fn close(&self) {
+        let mut running = self.running.lock().unwrap_or_else(|e| e.into_inner());
+        self.closed.store(true, Release);
+        for child in running.iter_mut() {
+            let _ = child.kill();
+        }
+    }
+
+    #[cfg(not(windows))]
     pub fn close(&self) {
         let running = self.running.lock().unwrap_or_else(|e| e.into_inner());
         self.closed.store(true, Release);
@@ -131,6 +145,43 @@ impl Downloads {
         }
     }
 
+    #[cfg(windows)]
+    fn run(&self, command: &mut Command) -> Option<(ExitStatus, String)> {
+        use std::os::windows::io::{AsHandle, AsRawHandle};
+        use windows_sys::Win32::Foundation::WAIT_OBJECT_0;
+        use windows_sys::Win32::System::Threading::{INFINITE, WaitForSingleObject};
+
+        let mut running = self.running.lock().unwrap_or_else(|e| e.into_inner());
+        if self.closed.load(Acquire) {
+            return None;
+        }
+        let mut child = command.spawn().ok()?;
+        let Ok(wait) = child.as_handle().try_clone_to_owned() else {
+            let _ = child.kill();
+            let _ = child.wait();
+            return None;
+        };
+        let id = child.id();
+        running.push(child);
+        drop(running);
+        // SAFETY: this duplicate process handle stays live while close()
+        // can cancel the download using the original Child.
+        let status = unsafe { WaitForSingleObject(wait.as_raw_handle(), INFINITE) };
+        let mut running = self.running.lock().unwrap_or_else(|e| e.into_inner());
+        let at = running.iter().position(|child| child.id() == id)?;
+        let mut child = running.swap_remove(at);
+        drop(running);
+        if status != WAIT_OBJECT_0 {
+            let _ = child.kill();
+            let _ = child.wait();
+            return None;
+        }
+        // curl writes the payload to a file and only its status code to stdout.
+        let output = child.wait_with_output().ok()?;
+        Some((output.status, String::from_utf8(output.stdout).ok()?))
+    }
+
+    #[cfg(not(windows))]
     fn run(&self, command: &mut Command) -> Option<(ExitStatus, String)> {
         let mut running = self.running.lock().unwrap_or_else(|e| e.into_inner());
         if self.closed.load(Acquire) {
@@ -158,6 +209,9 @@ fn debug_file(hex: &str, downloads: &Downloads) -> Option<PathBuf> {
         return Some(installed);
     }
     let cache = std::env::var_os("DEBUGINFOD_CACHE_PATH").map(PathBuf::from).or_else(|| {
+        #[cfg(windows)]
+        let home = PathBuf::from(std::env::var_os("LOCALAPPDATA")?);
+        #[cfg(not(windows))]
         let home = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache")))?;
         Some(home.join("debuginfod_client"))
     })?;
@@ -205,4 +259,23 @@ fn debug_file(hex: &str, downloads: &Downloads) -> Option<PathBuf> {
         let _ = std::fs::write(&kept, b"");
     }
     None
+}
+
+#[cfg(all(test, windows))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn download_worker_reaps_the_child_and_honors_close() {
+        // Use the test harness as a local process with bounded output.
+        let mut command = Command::new(std::env::current_exe().unwrap());
+        command.args(["--list", "download_worker_reaps_the_child"]).stdout(Stdio::piped());
+        let downloads = Downloads::default();
+        let (status, output) = downloads.run(&mut command).unwrap();
+        assert!(status.success());
+        assert!(output.contains("download_worker_reaps_the_child"));
+        assert!(downloads.running.lock().unwrap().is_empty());
+        downloads.close();
+        assert!(downloads.run(&mut command).is_none());
+    }
 }

@@ -369,35 +369,24 @@ struct Described {
 }
 
 pub struct Reader {
-    map: *const u8,
-    len: usize,
+    map: memmap2::Mmap,
     described: HashMap<u16, Described>,
     pub entries: Vec<Entry>,
     pub whole: bool,
 }
 
-// SAFETY: `map` is the reader's own private read-only mapping, never written and unmapped only
-// on drop, so it may move to another thread.
-unsafe impl Send for Reader {}
-// SAFETY: as above, `&Reader` only reads the mapping.
-unsafe impl Sync for Reader {}
-
 impl Reader {
     pub fn open(path: &Path) -> io::Result<Self> {
-        use std::os::fd::AsRawFd;
         let file = File::open(path)?;
         let len = file.metadata()?.len() as usize;
         let bad = |what: &str| io::Error::new(io::ErrorKind::InvalidData, format!("{}: {what}", path.display()));
         if len < FILE_HEADER {
             return Err(bad("not a recording"));
         }
-        // SAFETY: a new mapping where the kernel chooses, of an open descriptor; nothing of ours
-        // is replaced.
-        let map = unsafe { libc::mmap(std::ptr::null_mut(), len, libc::PROT_READ, libc::MAP_PRIVATE, file.as_raw_fd(), 0) };
-        if map == libc::MAP_FAILED {
-            return Err(io::Error::last_os_error());
-        }
-        let mut reader = Self { map: map.cast(), len, described: HashMap::new(), entries: Vec::new(), whole: false };
+        // SAFETY: the caller opens a completed recording. The file must
+        // remain unchanged while Reader holds this read-only view.
+        let map = unsafe { memmap2::MmapOptions::new().len(len).map(&file)? };
+        let mut reader = Self { map, described: HashMap::new(), entries: Vec::new(), whole: false };
         if &reader.data()[..8] == b"PVPROF1\n" {
             return Err(bad("recorded before facts had a schema; record it again"));
         }
@@ -413,9 +402,7 @@ impl Reader {
     }
 
     fn data(&self) -> &[u8] {
-        // SAFETY: `open` mapped `len` readable bytes that live until drop. The recording is a
-        // finished one: truncating the file under the mapping would fault the read.
-        unsafe { std::slice::from_raw_parts(self.map, self.len) }
+        &self.map
     }
 
     fn header(&self, offset: u64) -> Option<(Entry, u16, usize, usize)> {
@@ -481,7 +468,7 @@ impl Reader {
 
     fn index(&mut self) -> bool {
         let data = self.data();
-        let trailer = &data[self.len - TRAILER..];
+        let trailer = &data[data.len() - TRAILER..];
         if &trailer[8..] != TRAILER_MAGIC {
             return false;
         }
@@ -549,7 +536,7 @@ impl Reader {
     }
 
     pub fn bytes(&self) -> u64 {
-        self.len as u64
+        self.map.len() as u64
     }
 
     pub fn held(&self) -> Vec<(String, usize, u64, u64)> {
@@ -568,9 +555,41 @@ impl Reader {
     }
 }
 
-impl Drop for Reader {
-    fn drop(&mut self) {
-        // SAFETY: the mapping `open` made, whose slices all borrowed `self`.
-        unsafe { libc::munmap(self.map.cast_mut().cast(), self.len) };
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_indexed_and_interrupted_recordings_and_releases_file() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("render Δ.pvprof");
+        let mut rows = Rows::new(&schema::META);
+        rows.row(&[], &["adapter", "Test GPU"]);
+        let mut writer = Writer::create(&path).unwrap();
+        writer.rows(&rows, 0, 12, 16).unwrap();
+        let size = writer.finish().unwrap();
+        for whole in [true, false] {
+            if !whole {
+                let file = File::options().write(true).open(&path).unwrap();
+                file.set_len(size - TRAILER as u64).unwrap();
+            }
+            let reader = Reader::open(&path).unwrap();
+            assert_eq!(reader.whole, whole);
+            let (entry, decoded) = reader.tables(schema::META.kind).next().unwrap();
+            assert_eq!((entry.t0, entry.t1), (12, 16));
+            assert_eq!(decoded.texts("key"), ["adapter"]);
+            assert_eq!(decoded.texts("value"), ["Test GPU"]);
+        }
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn rejects_incomplete_header_and_bad_magic() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("short.pvprof");
+        for size in [0, FILE_HEADER - 1, FILE_HEADER] {
+            std::fs::write(&path, vec![0; size]).unwrap();
+            assert_eq!(Reader::open(&path).err().unwrap().kind(), io::ErrorKind::InvalidData);
+        }
     }
 }

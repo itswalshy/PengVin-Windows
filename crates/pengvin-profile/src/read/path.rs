@@ -1,3 +1,4 @@
+use super::recorded_calls as recorded;
 use std::collections::HashMap;
 
 use pengvin_probe::Wait;
@@ -105,10 +106,10 @@ pub fn class(reason: Reason) -> Class {
             _ => Class::Kernel,
         },
         Reason::Call { number, .. } => match i64::from(number) {
-            libc::SYS_futex | libc::SYS_futex_waitv => Class::Signal,
-            libc::SYS_clock_nanosleep | libc::SYS_nanosleep => Class::Timer,
-            libc::SYS_poll | libc::SYS_ppoll | libc::SYS_epoll_wait | libc::SYS_epoll_pwait | libc::SYS_select | libc::SYS_pselect6 => Class::Display,
-            libc::SYS_read | libc::SYS_pread64 | libc::SYS_readv | libc::SYS_preadv | libc::SYS_io_uring_enter | libc::SYS_io_getevents => Class::Io,
+            recorded::SYS_futex | recorded::SYS_futex_waitv => Class::Signal,
+            recorded::SYS_clock_nanosleep | recorded::SYS_nanosleep => Class::Timer,
+            recorded::SYS_poll | recorded::SYS_ppoll | recorded::SYS_epoll_wait | recorded::SYS_epoll_pwait | recorded::SYS_select | recorded::SYS_pselect6 => Class::Display,
+            recorded::SYS_read | recorded::SYS_pread64 | recorded::SYS_readv | recorded::SYS_preadv | recorded::SYS_io_uring_enter | recorded::SYS_io_getevents => Class::Io,
             _ => Class::Kernel,
         },
         Reason::Unknown => Class::Signal,

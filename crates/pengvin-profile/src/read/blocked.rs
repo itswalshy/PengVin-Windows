@@ -16,31 +16,8 @@ pub struct Ask<'a> {
     pub json: bool,
 }
 
-macro_rules! syscalls {
-    ($($name:ident)*) => {
-        const SYSCALLS: &[(i64, &str)] = &[$((libc::$name, stringify!($name)),)*];
-    };
-}
-
-syscalls!(
-    SYS_read SYS_write SYS_open SYS_close SYS_stat SYS_fstat SYS_lstat SYS_poll SYS_lseek SYS_mmap SYS_mprotect SYS_munmap SYS_brk
-    SYS_rt_sigaction SYS_rt_sigprocmask SYS_rt_sigreturn SYS_ioctl SYS_pread64 SYS_pwrite64 SYS_readv SYS_writev SYS_access SYS_pipe
-    SYS_select SYS_sched_yield SYS_mremap SYS_msync SYS_mincore SYS_madvise SYS_dup SYS_dup2 SYS_nanosleep SYS_getpid SYS_sendto
-    SYS_recvfrom SYS_sendmsg SYS_recvmsg SYS_clone SYS_fork SYS_execve SYS_exit SYS_wait4 SYS_kill SYS_uname SYS_fcntl SYS_flock
-    SYS_fsync SYS_fdatasync SYS_ftruncate SYS_getdents SYS_getcwd SYS_rename SYS_mkdir SYS_unlink SYS_readlink SYS_gettimeofday
-    SYS_getrusage SYS_sysinfo SYS_getuid SYS_gettid SYS_readahead SYS_tkill SYS_time SYS_futex SYS_sched_setaffinity
-    SYS_sched_getaffinity SYS_getdents64 SYS_set_tid_address SYS_clock_gettime SYS_clock_getres SYS_clock_nanosleep SYS_exit_group
-    SYS_epoll_wait SYS_epoll_ctl SYS_tgkill SYS_waitid SYS_inotify_add_watch SYS_openat SYS_mkdirat SYS_newfstatat SYS_unlinkat
-    SYS_renameat SYS_readlinkat SYS_faccessat SYS_pselect6 SYS_ppoll SYS_splice SYS_tee SYS_sync_file_range SYS_vmsplice
-    SYS_epoll_pwait SYS_signalfd SYS_timerfd_create SYS_eventfd SYS_fallocate SYS_timerfd_settime SYS_timerfd_gettime SYS_accept4
-    SYS_eventfd2 SYS_epoll_create1 SYS_dup3 SYS_pipe2 SYS_preadv SYS_pwritev SYS_recvmmsg SYS_prlimit64 SYS_sendmmsg SYS_getcpu
-    SYS_process_vm_readv SYS_process_vm_writev SYS_sched_setattr SYS_sched_getattr SYS_renameat2 SYS_getrandom SYS_memfd_create
-    SYS_membarrier SYS_copy_file_range SYS_preadv2 SYS_pwritev2 SYS_statx SYS_io_uring_enter SYS_io_uring_register SYS_pidfd_open
-    SYS_close_range SYS_openat2 SYS_epoll_pwait2 SYS_futex_waitv SYS_rseq SYS_io_uring_setup SYS_io_submit SYS_io_getevents
-);
-
 pub fn syscall_name(number: u64) -> String {
-    SYSCALLS
+    super::recorded_calls::NAMES
         .iter()
         .find(|(known, _)| *known as u64 == number)
         .map_or_else(|| format!("syscall {number}"), |(_, name)| name.trim_start_matches("SYS_").to_owned())
