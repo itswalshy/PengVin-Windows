@@ -1,0 +1,32 @@
+name: Move historical downloads to Releases
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/migrate-downloads.yml']
+permissions:
+  contents: write
+jobs:
+  migrate:
+    if: github.repository == 'itswalshy/PengVin-Windows'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify and attach the original files without running them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          migrate() {
+            local tag="$1" commit="$2" name="$3" digest="$4"
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$name?ref=$commit" > "$name"
+            echo "$digest  $name" | sha256sum -c -
+            gh release upload "$tag" "$name" -R "$GITHUB_REPOSITORY"
+          }
+          migrate v0.1.1 336e89e0f07f28ee79b22472697998178ce0f303 Launcher.exe d670603b1ec27dd3ba0ec071df7c11df94ccf5113d36e67050b318fb90cd4a55
+          migrate v0.1.0 8af53979ab5f810841e2f6fd84fed4b6d6f608bb COMPATIBILITY.md b167d0e85f51d4b67f4763ff4d6ade4769caed6b70b5839f82a66616986de7e8
+          migrate v0.1.0 8af53979ab5f810841e2f6fd84fed4b6d6f608bb PengVIn-Inspector-Portable.zip 6efd80628d1836aacc90483109524e0b8724b8e02996f90063e43b01fee5e911
+          migrate v0.1.0 8af53979ab5f810841e2f6fd84fed4b6d6f608bb PengVIn-Inspector-Setup.exe e87567559711814a58d5e329365d306fe04e5c159c9c60b45f0f05b4a38b9a2a
+          migrate v0.1.0 8af53979ab5f810841e2f6fd84fed4b6d6f608bb PengVIn-Inspector-Source.zip f12ab42e744157c19fd20d1b6e55595348e715a734746658c8eb40f052510cc0
+          migrate v0.1.0 8af53979ab5f810841e2f6fd84fed4b6d6f608bb SHA256SUMS 193e2cd1eb7a258067392f781da666d43aa85dc311cb8251649d0ac26884c06b
+          migrate v0.1.0 8af53979ab5f810841e2f6fd84fed4b6d6f608bb pengvin-inspector.exe 39cea2832652b616d0ba9274b324b19e6e1ef7cd3e9b887c7f12e3ab458392c2
