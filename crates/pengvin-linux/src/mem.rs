@@ -6,13 +6,12 @@ use std::ptr::NonNull;
 
 pub mod dirty;
 mod host;
-mod mapping;
 mod own;
 mod read;
 mod table;
 
 pub use host::{HostRun, host_run, next_host_segment, protect_host};
-pub use mapping::Mapping;
+pub use pengvin_host::mem::Mapping;
 pub use own::{copy_from, copy_to};
 pub(crate) use read::title;
 pub use read::{Unmapped, read, read_slots32, read_words, readable, shown, shown_any, shown_runs};

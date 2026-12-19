@@ -15,29 +15,7 @@ pub use stores::{
     shown_bytes, store, unmap, window,
 };
 
-pub const PAGE: usize = 4096;
-pub const SPACE: Range<usize> = (4 << 20)..(1 << 37);
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Access {
-    None,
-    Read,
-    ReadWrite,
-    ReadExecute,
-    ReadWriteExecute,
-}
-
-impl Access {
-    pub fn bits(self) -> libc::c_int {
-        match self {
-            Access::None => libc::PROT_NONE,
-            Access::Read => libc::PROT_READ,
-            Access::ReadWrite => libc::PROT_READ | libc::PROT_WRITE,
-            Access::ReadExecute => libc::PROT_READ | libc::PROT_EXEC,
-            Access::ReadWriteExecute => libc::PROT_READ | libc::PROT_WRITE | libc::PROT_EXEC,
-        }
-    }
-}
+pub use pengvin_host::mem::{Access, PAGE, SPACE};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum State {

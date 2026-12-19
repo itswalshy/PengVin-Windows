@@ -7,10 +7,7 @@ use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd};
 
 pub use pengvin_host::tid;
 
-pub fn page_size() -> usize {
-    // SAFETY: `sysconf` takes an integer name and reads nothing else.
-    unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
-}
+pub use pengvin_host::mem::page_size;
 
 pub fn uid() -> u32 {
     // SAFETY: no arguments; cannot fail.

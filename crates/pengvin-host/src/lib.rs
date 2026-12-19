@@ -1,4 +1,5 @@
 pub mod input;
+pub mod mem;
 #[cfg(any(windows, test))]
 pub mod xinput;
 
