@@ -44,7 +44,7 @@ let_underscore_future = "warn"
 
 [package]
 name = "pengvin-inspector"
-version = "0.1.0"
+version = "0.1.1"
 edition.workspace = true
 license.workspace = true
 

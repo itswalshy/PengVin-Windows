@@ -5,7 +5,7 @@ STYLE DS_SETFONT | DS_CENTER | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
 CAPTION "PengVIn   /   Windows Inspector"
 FONT 10, "Segoe UI"
 BEGIN
- LTEXT "P E N G V I N     /     W I N D O W S                                       INSPECTOR    0.1",101,16,13,420,14
+ LTEXT "P E N G V I N     /     W I N D O W S                                       INSPECTOR    0.1.1",101,16,13,420,14
  LTEXT "Hardware and diagnostics",102,16,36,300,18
  EDITTEXT 110,16,56,422,122,ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
  PUSHBUTTON "&Scan hardware",10,16,188,100,20

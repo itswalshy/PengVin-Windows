@@ -1,12 +1,16 @@
 # PengVin-Windows
 
-## PengVIn Windows Inspector 0.1
+## PengVIn Inspector for Windows 11 x64
 
-Experimental Windows 11 x64 companion to PengVIn 0.3.0. This package **cannot launch the title**. It contains no game data, vendor SDK binaries, custom drivers or update service. The Windows GUI and installer are cross-built, unsigned and awaiting native testing.
+**[Download Launcher.exe](https://github.com/itswalshy/PengVin-Windows/raw/refs/heads/release-assets/v0.1.1/Launcher.exe)**
 
-## Install and use
+Open **Launcher.exe** and choose **Install**. Inspector opens automatically and checks your hardware. Find it again under **Start → PengVIn Inspector**. No ZIP extraction, administrator access or separate runtime installation is required.
 
-Extract the portable ZIP and run pengvin-inspector.exe, or run PengVIn-Inspector-Setup.exe to install under the current account in LocalAppData. Uninstall through Windows Settings → Apps. A current GPU driver with a Vulkan 1.3 loader is needed for adapter checks. The remaining tools work without Vulkan.
+This experimental utility **cannot launch the game**. It is unsigned and has not been run on Windows yet. Windows may display a security warning. The private download requires a GitHub account with repository access.
+
+## Using Inspector
+
+Close Inspector before reinstalling. Remove it in **Settings → Apps → Installed apps**. Adapter checks need a current graphics driver with Vulkan 1.3. Other tools work without Vulkan.
 
 - **Scan hardware** checks AVX2 and logical parallelism, walks the current process address map and lists Vulkan adapters. Local heap size is capacity, not currently free VRAM. A sparse buffer creation result says nothing about rendering or actual residency. Save report writes the current panel to a UTF-8 text file. The program sends no telemetry.
 - **Frame intervals** reads a UTF-8 text file of positive integer nanoseconds, one frame interval per line, up to 60 seconds each. Use a contiguous measured segment, excluding warmup. Upstream statistics require at least 100 and 1,000 samples for the two low rates. This analyzes supplied measurements. It does not capture them.
