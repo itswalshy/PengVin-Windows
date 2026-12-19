@@ -1,0 +1,3 @@
+AMD64   /   windows-gui
+10 sections   •   213 imports
+Image size   2789376 bytes

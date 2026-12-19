@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (/tmp/native/debug/build/pengvin-formats/e26808b4c5a0e7b4/out/pengvin_formats-e26808b4c5a0e7b4)
+
+running 2 tests
+test bcpack::tests::avx2_rans_matches_scalar_at_bucket_edges ... ok
+test bcpack::tests::avx2_matches_scalar_on_valid_and_malformed_streams ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 41.97s
+

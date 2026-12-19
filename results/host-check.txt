@@ -1,0 +1,3338 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+    Checking once_cell v1.21.4
+   Compiling libc v0.2.191
+    Checking tracing-core v0.1.36
+    Checking pin-project-lite v0.2.18
+   Compiling pengvin-linux v0.3.0 (/workspace/reference/PengVIn-main/crates/pengvin-linux)
+    Checking gimli v0.34.0
+    Checking pengvin-probe v0.3.0 (/workspace/reference/PengVIn-main/crates/pengvin-probe)
+   Compiling syn v2.0.119
+   Compiling tracing-attributes v0.1.31
+    Checking tracing v0.1.44
+error[E0433]: cannot find `unix` in `os`
+ --> crates/pengvin-linux/src/crash.rs:3:14
+  |
+3 | use std::os::unix::ffi::OsStrExt;
+  |              ^^^^ could not find `unix` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:49:4
+  |
+  = note: the item is gated behind the `unix` feature
+
+error[E0432]: unresolved imports `libc::SIGBUS`, `libc::SIGTRAP`, `libc::siginfo_t`, `libc::ucontext_t`
+ --> crates/pengvin-linux/src/crash.rs:7:12
+  |
+7 | use libc::{SIGBUS, SIGFPE, SIGILL, SIGSEGV, SIGTRAP, c_int, siginfo_t, ucontext_t};
+  |            ^^^^^^                           ^^^^^^^         ^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in the root
+  |            |                                |               |
+  |            |                                |               no `siginfo_t` in the root
+  |            no `SIGBUS` in the root          no `SIGTRAP` in the root
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/drm.rs:3:14
+  |
+3 | use std::os::fd::AsRawFd;
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved imports `libc::SA_ONSTACK`, `libc::SA_SIGINFO`, `libc::SIGBUS`, `libc::SIGTRAP`, `libc::siginfo_t`, `libc::ucontext_t`
+  --> crates/pengvin-linux/src/fault.rs:11:5
+   |
+11 |     SA_ONSTACK, SA_SIGINFO, SIGBUS, SIGFPE, SIGILL, SIGSEGV, SIGTRAP, c_int, siginfo_t, ucontext_t,
+   |     ^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^                           ^^^^^^^         ^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in the root
+   |     |           |           |                                |               |
+   |     |           |           |                                |               no `siginfo_t` in the root
+   |     |           |           no `SIGBUS` in the root          no `SIGTRAP` in the root
+   |     |           no `SA_SIGINFO` in the root
+   |     no `SA_ONSTACK` in the root
+
+error[E0433]: cannot find `unix` in `os`
+ --> crates/pengvin-linux/src/input/pad.rs:6:14
+  |
+6 | use std::os::unix::fs::OpenOptionsExt;
+  |              ^^^^ could not find `unix` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:49:4
+  |
+  = note: the item is gated behind the `unix` feature
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/input/pad.rs:5:14
+  |
+5 | use std::os::fd::{AsRawFd, RawFd};
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0433]: cannot find `unix` in `os`
+ --> crates/pengvin-linux/src/input/steam.rs:4:14
+  |
+4 | use std::os::unix::fs::OpenOptionsExt;
+  |              ^^^^ could not find `unix` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:49:4
+  |
+  = note: the item is gated behind the `unix` feature
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/input/steam.rs:3:14
+  |
+3 | use std::os::fd::AsRawFd;
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved imports `libc::PROT_EXEC`, `libc::PROT_READ`, `libc::PROT_WRITE`, `libc::SIGBUS`, `libc::siginfo_t`, `libc::ucontext_t`
+ --> crates/pengvin-linux/src/mem/dirty/faults.rs:5:12
+  |
+5 | use libc::{PROT_EXEC, PROT_READ, PROT_WRITE, SIGBUS, SIGSEGV, c_int, siginfo_t, ucontext_t};
+  |            ^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^  ^^^^^^                  ^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in the root
+  |            |          |          |           |                       |
+  |            |          |          |           |                       no `siginfo_t` in the root
+  |            |          |          |           no `SIGBUS` in the root
+  |            |          |          no `PROT_WRITE` in the root
+  |            |          no `PROT_READ` in the root
+  |            no `PROT_EXEC` in the root
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/mem/dirty/kernel.rs:4:14
+  |
+4 | use std::os::fd::{AsRawFd, FromRawFd, IntoRawFd, OwnedFd};
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/mem/host.rs:8:14
+  |
+8 | use std::os::fd::AsRawFd;
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/mem/table/stores.rs:4:14
+  |
+4 | use std::os::fd::{IntoRawFd, RawFd};
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/net.rs:5:14
+  |
+5 | use std::os::fd::AsFd;
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0433]: cannot find `unix` in `os`
+  --> crates/pengvin-linux/src/programs.rs:17:14
+   |
+17 | use std::os::unix::ffi::OsStrExt;
+   |              ^^^^ could not find `unix` in `os`
+   |
+note: found an item that was configured out
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:49:4
+   |
+   = note: the item is gated behind the `unix` feature
+
+error[E0433]: cannot find `unix` in `os`
+  --> crates/pengvin-linux/src/programs.rs:18:14
+   |
+18 | use std::os::unix::process::CommandExt;
+   |              ^^^^ could not find `unix` in `os`
+   |
+note: found an item that was configured out
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:49:4
+   |
+   = note: the item is gated behind the `unix` feature
+
+error[E0432]: unresolved import `std::os::fd`
+  --> crates/pengvin-linux/src/programs.rs:16:14
+   |
+16 | use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd, RawFd};
+   |              ^^ could not find `fd` in `os`
+   |
+note: found an item that was configured out
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+  ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+   |
+   = note: the item is gated here
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/sys.rs:6:14
+  |
+6 | use std::os::fd::{AsRawFd, BorrowedFd, FromRawFd, OwnedFd};
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved imports `libc::siginfo_t`, `libc::ucontext_t`
+  --> crates/pengvin-linux/src/thread/collect.rs:15:19
+   |
+15 | use libc::{c_int, siginfo_t, ucontext_t};
+   |                   ^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in the root
+   |                   |
+   |                   no `siginfo_t` in the root
+
+error[E0432]: unresolved import `std::os::fd`
+ --> crates/pengvin-linux/src/watchpoint.rs:4:14
+  |
+4 | use std::os::fd::{FromRawFd, OwnedFd};
+  |              ^^ could not find `fd` in `os`
+  |
+note: found an item that was configured out
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:70:9
+ ::: /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\os\mod.rs:77:1
+  |
+  = note: the item is gated here
+
+error[E0432]: unresolved imports `libc::SIGTRAP`, `libc::siginfo_t`, `libc::ucontext_t`
+ --> crates/pengvin-linux/src/watchpoint.rs:8:12
+  |
+8 | use libc::{SIGTRAP, c_int, c_long, siginfo_t, ucontext_t};
+  |            ^^^^^^^                 ^^^^^^^^^  ^^^^^^^^^^ no `ucontext_t` in the root
+  |            |                       |
+  |            |                       no `siginfo_t` in the root
+  |            no `SIGTRAP` in the root
+
+error[E0408]: variable `SIGBUS` is not bound in all patterns
+   --> crates/pengvin-linux/src/fault.rs:153:34
+    |
+153 |                 && matches!(sig, SIGSEGV | SIGBUS)
+    |                                  ^^^^^^^   ------ variable not in all patterns
+    |                                  |
+    |                                  pattern doesn't bind `SIGBUS`
+    |
+help: if you meant to match on a unit struct, unit variant or a `const` item, consider making the path in the pattern qualified: `path::to::ModOrType::SIGBUS`
+   --> crates/pengvin-linux/src/fault.rs:153:44
+    |
+153 |                 && matches!(sig, SIGSEGV | SIGBUS)
+    |                                            ^^^^^^
+
+error[E0408]: variable `SIGBUS` is not bound in all patterns
+   --> crates/pengvin-linux/src/fault.rs:422:46
+    |
+422 |             if matches!((sig, info.si_code), (SIGSEGV, SEGV_ACCERR) | (SIGBUS, BUS_ADRERR))
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^    ------ variable not in all patterns
+    |                                              |
+    |                                              pattern doesn't bind `SIGBUS`
+    |
+help: if you meant to match on a unit struct, unit variant or a `const` item, consider making the path in the pattern qualified: `path::to::ModOrType::SIGBUS`
+   --> crates/pengvin-linux/src/fault.rs:422:72
+    |
+422 |             if matches!((sig, info.si_code), (SIGSEGV, SEGV_ACCERR) | (SIGBUS, BUS_ADRERR))
+    |                                                                        ^^^^^^
+
+error[E0425]: cannot find type `clockid_t` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:4:22
+   |
+ 4 | fn read(clock: libc::clockid_t) -> Duration {
+   |                      ^^^^^^^^^ not found in `libc`
+   |
+note: similarly named type alias `clock_t` defined here
+  --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:17:1
+   |
+17 | pub type clock_t = i32;
+   | ^^^^^^^^^^^^^^^^
+help: a type alias with a similar name exists
+   |
+ 4 - fn read(clock: libc::clockid_t) -> Duration {
+ 4 + fn read(clock: libc::clock_t) -> Duration {
+   |
+
+error[E0425]: cannot find function `clock_gettime` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:10:20
+   |
+10 |     unsafe { libc::clock_gettime(clock, &mut ts) };
+   |                    ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_MONOTONIC` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:15:16
+   |
+15 |     read(libc::CLOCK_MONOTONIC)
+   |                ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_MONOTONIC_RAW` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:19:16
+   |
+19 |     read(libc::CLOCK_MONOTONIC_RAW)
+   |                ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_REALTIME` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:23:16
+   |
+23 |     read(libc::CLOCK_REALTIME)
+   |                ^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_MONOTONIC` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:47:43
+   |
+47 |         Deadline::Monotonic(at) => (libc::CLOCK_MONOTONIC, at),
+   |                                           ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_REALTIME` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:48:42
+   |
+48 |         Deadline::Realtime(at) => (libc::CLOCK_REALTIME, at),
+   |                                          ^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `clock_nanosleep` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:53:33
+   |
+53 |         let rc = unsafe { libc::clock_nanosleep(clock, libc::TIMER_ABSTIME, &ts, std::ptr::null_mut()) };
+   |                                 ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `TIMER_ABSTIME` in crate `libc`
+  --> crates/pengvin-linux/src/clock.rs:53:62
+   |
+53 |         let rc = unsafe { libc::clock_nanosleep(clock, libc::TIMER_ABSTIME, &ts, std::ptr::null_mut()) };
+   |                                                              ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:55:27
+   |
+55 |         let mut sa: libc::sigaction = std::mem::zeroed();
+   |                           ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SA_RESETHAND` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:57:29
+   |
+57 |         sa.sa_flags = libc::SA_RESETHAND;
+   |                             ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigemptyset` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:58:15
+   |
+58 |         libc::sigemptyset(&mut sa.sa_mask);
+   |               ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaction` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:59:15
+   |
+59 |         libc::sigaction(libc::SIGABRT, &sa, std::ptr::null_mut());
+   |               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigset_t` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:67:28
+   |
+67 |         let mut set: libc::sigset_t = std::mem::zeroed();
+   |                            ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigemptyset` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:68:15
+   |
+68 |         libc::sigemptyset(&mut set);
+   |               ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaddset` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:69:15
+   |
+69 |         libc::sigaddset(&mut set, libc::SIGABRT);
+   |               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigprocmask` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:70:15
+   |
+70 |         libc::sigprocmask(libc::SIG_UNBLOCK, &set, std::ptr::null_mut());
+   |               ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SIG_UNBLOCK` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:70:33
+   |
+70 |         libc::sigprocmask(libc::SIG_UNBLOCK, &set, std::ptr::null_mut());
+   |                                 ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `nanosleep` in crate `libc`
+  --> crates/pengvin-linux/src/crash.rs:99:30
+   |
+99 |         while unsafe { libc::nanosleep(&ts, &mut rem) } == -1 {
+   |                              ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:125:90
+    |
+125 |         let fd = unsafe { libc::open(c"/proc/self/maps".as_ptr(), libc::O_RDONLY | libc::O_CLOEXEC) };
+    |                                                                                          ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:338:21
+    |
+338 |     unsafe { *libc::__errno_location() as i64 }
+    |                     ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:349:90
+    |
+349 |         let fd = unsafe { libc::open(c"/proc/self/maps".as_ptr(), libc::O_RDONLY | libc::O_CLOEXEC) };
+    |                                                                                          ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:430:73
+    |
+430 |                 libc::O_WRONLY | libc::O_CREAT | libc::O_APPEND | libc::O_CLOEXEC,
+    |                                                                         ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:442:30
+    |
+442 |     let tid = unsafe { libc::syscall(libc::SYS_gettid) } as i64;
+    |                              ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_gettid` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:442:44
+    |
+442 |     let tid = unsafe { libc::syscall(libc::SYS_gettid) } as i64;
+    |                                            ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:466:23
+    |
+466 |     let rip = g[libc::REG_RIP as usize] as u64;
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSP` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:467:23
+    |
+467 |     let rsp = g[libc::REG_RSP as usize] as u64;
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:470:23
+    |
+470 |         ("rip", libc::REG_RIP),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSP` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:471:23
+    |
+471 |         ("rsp", libc::REG_RSP),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RBP` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:472:23
+    |
+472 |         ("rbp", libc::REG_RBP),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_EFL` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:473:26
+    |
+473 |         ("eflags", libc::REG_EFL),
+    |                          ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_ERR` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:474:23
+    |
+474 |         ("err", libc::REG_ERR),
+    |                       ^^^^^^^ not found in `libc`
+    |
+note: similarly named constant `SIG_ERR` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:246:1
+    |
+246 | pub const SIG_ERR: c_int = -1;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+    |
+474 -         ("err", libc::REG_ERR),
+474 +         ("err", libc::SIG_ERR),
+    |
+
+error[E0425]: cannot find value `REG_TRAPNO` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:475:26
+    |
+475 |         ("trapno", libc::REG_TRAPNO),
+    |                          ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RAX` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:476:23
+    |
+476 |         ("rax", libc::REG_RAX),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RBX` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:477:23
+    |
+477 |         ("rbx", libc::REG_RBX),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RCX` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:480:23
+    |
+480 |         ("rcx", libc::REG_RCX),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RDX` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:481:23
+    |
+481 |         ("rdx", libc::REG_RDX),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSI` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:482:23
+    |
+482 |         ("rsi", libc::REG_RSI),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RDI` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:483:23
+    |
+483 |         ("rdi", libc::REG_RDI),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R8` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:484:22
+    |
+484 |         ("r8", libc::REG_R8),
+    |                      ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R9` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:485:22
+    |
+485 |         ("r9", libc::REG_R9),
+    |                      ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R10` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:486:23
+    |
+486 |         ("r10", libc::REG_R10),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R11` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:487:23
+    |
+487 |         ("r11", libc::REG_R11),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R12` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:490:23
+    |
+490 |         ("r12", libc::REG_R12),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R13` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:491:23
+    |
+491 |         ("r13", libc::REG_R13),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R14` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:492:23
+    |
+492 |         ("r14", libc::REG_R14),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R15` in crate `libc`
+   --> crates/pengvin-linux/src/crash.rs:493:23
+    |
+493 |         ("r15", libc::REG_R15),
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+  --> crates/pengvin-linux/src/drm.rs:96:29
+   |
+96 |     let rc = unsafe { libc::ioctl(file.as_raw_fd(), DRM_IOCTL_AMDGPU_INFO as _, &raw const info) };
+   |                             ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:274:23
+    |
+274 |     if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_OBJ_GETPROPERTIES as _, &raw mut header) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:286:23
+    |
+286 |     if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_OBJ_GETPROPERTIES as _, &raw mut header) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:293:27
+    |
+293 |         if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_GETPROPERTY as _, &raw mut prop) } < 0 {
+    |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:310:23
+    |
+310 |     if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_GETENCODER as _, &raw mut enc) } < 0 || enc.crtc_id == 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:315:23
+    |
+315 |     if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_GETCRTC as _, &raw mut crtc) } < 0 || crtc.mode_valid == 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:325:23
+    |
+325 |     if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_GETRESOURCES as _, &raw mut res) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:345:23
+    |
+345 |     if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_GETRESOURCES as _, &raw mut res) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/drm.rs:360:27
+    |
+360 |         if unsafe { libc::ioctl(fd, DRM_IOCTL_MODE_GETCONNECTOR as _, &raw mut conn) } < 0 {
+    |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `SIGRTMIN` in crate `libc`
+  --> crates/pengvin-linux/src/fault.rs:17:11
+   |
+17 |     libc::SIGRTMIN() + 3
+   |           ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+  --> crates/pengvin-linux/src/fault.rs:46:24
+   |
+46 | struct Previous([libc::sigaction; 5]);
+   |                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+  --> crates/pengvin-linux/src/fault.rs:85:30
+   |
+85 |     let mut previous: [libc::sigaction; 5] = unsafe { std::mem::zeroed() };
+   |                              ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaction` in crate `libc`
+  --> crates/pengvin-linux/src/fault.rs:88:24
+   |
+88 |         unsafe { libc::sigaction(sig, std::ptr::null(), slot) };
+   |                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:106:35
+    |
+106 |             let mut action: libc::sigaction = std::mem::zeroed();
+    |                                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SA_NODEFER` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:108:63
+    |
+108 |             action.sa_flags = SA_SIGINFO | SA_ONSTACK | libc::SA_NODEFER;
+    |                                                               ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigemptyset` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:109:19
+    |
+109 |             libc::sigemptyset(&mut action.sa_mask);
+    |                   ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaddset` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:110:19
+    |
+110 |             libc::sigaddset(&mut action.sa_mask, libc::SIGUSR2);
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SIGUSR2` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:110:56
+    |
+110 |             libc::sigaddset(&mut action.sa_mask, libc::SIGUSR2);
+    |                                                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaddset` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:111:19
+    |
+111 |             libc::sigaddset(&mut action.sa_mask, collect_signal());
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:112:22
+    |
+112 |             if libc::sigaction(sig, &action, std::ptr::null_mut()) != 0 {
+    |                      ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:145:28
+    |
+145 |         let errno = *libc::__errno_location();
+    |                            ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:156:24
+    |
+156 |                 *libc::__errno_location() = errno;
+    |                        ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:160:24
+    |
+160 |                 *libc::__errno_location() = errno;
+    |                        ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:172:16
+    |
+172 |         *libc::__errno_location() = errno;
+    |                ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:205:31
+    |
+205 |         let mut action: libc::sigaction = std::mem::zeroed();
+    |                               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:207:15
+    |
+207 |         libc::sigaction(sig, &action, std::ptr::null_mut());
+    |               ^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `stack_t` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:251:29
+    |
+251 |             let off = libc::stack_t {
+    |                             ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SS_DISABLE` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:253:33
+    |
+253 |                 ss_flags: libc::SS_DISABLE,
+    |                                 ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaltstack` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:256:19
+    |
+256 |             libc::sigaltstack(&off, std::ptr::null_mut());
+    |                   ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `munmap` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:257:19
+    |
+257 |             libc::munmap((self.0 - page) as *mut c_void, ALTERNATE_STACK + page);
+    |                   ^^^^^^ not found in `libc`
+    |
+note: function `crate::mem::table::munmap` exists but is inaccessible
+   --> crates/pengvin-linux/src/mem/table.rs:272:1
+    |
+272 | fn munmap(at: usize, len: usize) -> bool {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0422]: cannot find struct, variant or union type `stack_t` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:271:25
+    |
+271 |     let mut now = libc::stack_t {
+    |                         ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaltstack` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:277:20
+    |
+277 |     unsafe { libc::sigaltstack(std::ptr::null(), &mut now) };
+    |                    ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SS_DISABLE` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:278:29
+    |
+278 |     if now.ss_flags & libc::SS_DISABLE == 0 && now.ss_size >= ALTERNATE_STACK {
+    |                             ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:284:15
+    |
+284 |         libc::mmap(
+    |               ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:287:19
+    |
+287 |             libc::PROT_READ | libc::PROT_WRITE,
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:287:37
+    |
+287 |             libc::PROT_READ | libc::PROT_WRITE,
+    |                                     ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_PRIVATE` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:288:19
+    |
+288 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_STACK,
+    |                   ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_ANONYMOUS` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:288:39
+    |
+288 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_STACK,
+    |                                       ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_STACK` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:288:61
+    |
+288 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_STACK,
+    |                                                             ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FAILED` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:293:20
+    |
+293 |     if at == libc::MAP_FAILED {
+    |                    ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mprotect` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:302:15
+    |
+302 |         libc::mprotect(at, page, libc::PROT_NONE);
+    |               ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_NONE` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:302:40
+    |
+302 |         libc::mprotect(at, page, libc::PROT_NONE);
+    |                                        ^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `stack_t` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:303:27
+    |
+303 |         let stack = libc::stack_t {
+    |                           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaltstack` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:308:18
+    |
+308 |         if libc::sigaltstack(&stack, std::ptr::null_mut()) != 0 {
+    |                  ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `munmap` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:309:19
+    |
+309 |             libc::munmap(at, ALTERNATE_STACK + page);
+    |                   ^^^^^^ not found in `libc`
+    |
+note: function `crate::mem::table::munmap` exists but is inaccessible
+   --> crates/pengvin-linux/src/mem/table.rs:272:1
+    |
+272 | fn munmap(at: usize, len: usize) -> bool {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:394:45
+    |
+394 |         let at = uc.uc_mcontext.gregs[libc::REG_RIP as usize] as usize;
+    |                                             ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_ERR` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:405:42
+    |
+405 |     let err = uc.uc_mcontext.gregs[libc::REG_ERR as usize] as usize;
+    |                                          ^^^^^^^ not found in `libc`
+    |
+note: similarly named constant `SIG_ERR` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:246:1
+    |
+246 | pub const SIG_ERR: c_int = -1;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+    |
+405 -     let err = uc.uc_mcontext.gregs[libc::REG_ERR as usize] as usize;
+405 +     let err = uc.uc_mcontext.gregs[libc::SIG_ERR as usize] as usize;
+    |
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:406:41
+    |
+406 |     let at = uc.uc_mcontext.gregs[libc::REG_RIP as usize] as usize;
+    |                                         ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:411:36
+    |
+411 |         uc.uc_mcontext.gregs[libc::REG_RIP as usize] = exit as i64;
+    |                                    ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/fault.rs:431:40
+    |
+431 |             uc.uc_mcontext.gregs[libc::REG_RIP as usize] = region.exit as i64;
+    |                                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FUTEX_WAIT_BITSET` in crate `libc`
+ --> crates/pengvin-linux/src/futex.rs:7:54
+  |
+7 | const FUTEX_WAIT_BITSET_PRIVATE: libc::c_int = libc::FUTEX_WAIT_BITSET | libc::FUTEX_PRIVATE_FLAG;
+  |                                                      ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FUTEX_PRIVATE_FLAG` in crate `libc`
+ --> crates/pengvin-linux/src/futex.rs:7:80
+  |
+7 | const FUTEX_WAIT_BITSET_PRIVATE: libc::c_int = libc::FUTEX_WAIT_BITSET | libc::FUTEX_PRIVATE_FLAG;
+  |                                                                                ^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FUTEX_WAKE` in crate `libc`
+ --> crates/pengvin-linux/src/futex.rs:8:47
+  |
+8 | const FUTEX_WAKE_PRIVATE: libc::c_int = libc::FUTEX_WAKE | libc::FUTEX_PRIVATE_FLAG;
+  |                                               ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FUTEX_PRIVATE_FLAG` in crate `libc`
+ --> crates/pengvin-linux/src/futex.rs:8:66
+  |
+8 | const FUTEX_WAKE_PRIVATE: libc::c_int = libc::FUTEX_WAKE | libc::FUTEX_PRIVATE_FLAG;
+  |                                                                  ^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FUTEX_PRIVATE_FLAG` in crate `libc`
+  --> crates/pengvin-linux/src/futex.rs:13:49
+   |
+13 | const FUTEX_WAITV_FLAGS: u32 = FUTEX_32 | libc::FUTEX_PRIVATE_FLAG as u32;
+   |                                                 ^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FUTEX_CLOCK_REALTIME` in crate `libc`
+  --> crates/pengvin-linux/src/futex.rs:64:42
+   |
+64 |         Deadline::Realtime(at) => (libc::FUTEX_CLOCK_REALTIME, Some(clock::timespec(at))),
+   |                                          ^^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+  --> crates/pengvin-linux/src/futex.rs:70:15
+   |
+70 |         libc::syscall(
+   |               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_futex` in crate `libc`
+  --> crates/pengvin-linux/src/futex.rs:71:19
+   |
+71 |             libc::SYS_futex,
+   |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/futex.rs:102:15
+    |
+102 |         libc::syscall(
+    |               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_MONOTONIC` in crate `libc`
+   --> crates/pengvin-linux/src/futex.rs:108:19
+    |
+108 |             libc::CLOCK_MONOTONIC,
+    |                   ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/futex.rs:117:15
+    |
+117 |         libc::syscall(
+    |               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_futex` in crate `libc`
+   --> crates/pengvin-linux/src/futex.rs:118:19
+    |
+118 |             libc::SYS_futex,
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/futex.rs:135:15
+    |
+135 |         libc::syscall(
+    |               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_MONOTONIC` in crate `libc`
+   --> crates/pengvin-linux/src/futex.rs:141:19
+    |
+141 |             libc::CLOCK_MONOTONIC,
+    |                   ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `dlopen` in crate `libc`
+   --> crates/pengvin-linux/src/input/audio.rs:159:19
+    |
+159 |             libc::dlopen(c"libpulse.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL)
+    |                   ^^^^^^ not found in `libc`
+    |
+note: similarly named function `fdopen` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:478:5
+    |
+478 |     pub fn fdopen(fd: c_int, mode: *const c_char) -> *mut crate::FILE;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+159 -             libc::dlopen(c"libpulse.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL)
+159 +             libc::fdopen(c"libpulse.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL)
+    |
+
+error[E0425]: cannot find value `RTLD_NOW` in crate `libc`
+   --> crates/pengvin-linux/src/input/audio.rs:159:59
+    |
+159 |             libc::dlopen(c"libpulse.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL)
+    |                                                           ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `RTLD_LOCAL` in crate `libc`
+   --> crates/pengvin-linux/src/input/audio.rs:159:76
+    |
+159 |             libc::dlopen(c"libpulse.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL)
+    |                                                                            ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `dlsym` in crate `libc`
+   --> crates/pengvin-linux/src/input/audio.rs:168:37
+    |
+168 |         NonNull::new(unsafe { libc::dlsym(self.0.as_ptr(), name.as_ptr()) })
+    |                                     ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `dlclose` in crate `libc`
+   --> crates/pengvin-linux/src/input/audio.rs:176:24
+    |
+176 |         unsafe { libc::dlclose(self.0.as_ptr()) };
+    |                        ^^^^^^^ not found in `libc`
+    |
+note: similarly named function `close` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:492:5
+    |
+492 |     pub fn close(fd: c_int) -> c_int;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+176 -         unsafe { libc::dlclose(self.0.as_ptr()) };
+176 +         unsafe { libc::close(self.0.as_ptr()) };
+    |
+
+error[E0425]: cannot find value `R_OK` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:393:56
+    |
+393 |             unsafe { libc::access(path.as_ptr(), libc::R_OK | libc::W_OK) == 0 }
+    |                                                        ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `W_OK` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:393:69
+    |
+393 |             unsafe { libc::access(path.as_ptr(), libc::R_OK | libc::W_OK) == 0 }
+    |                                                                     ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_NONBLOCK` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:709:37
+    |
+709 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                     ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:709:56
+    |
+709 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:735:23
+    |
+735 |     if unsafe { libc::ioctl(event.as_raw_fd(), EVIOCSFF, &raw mut effect) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:831:27
+    |
+831 |         if unsafe { libc::ioctl(fd, EVIOCGKEY, self.keys.as_mut_ptr()) } < 0 {
+    |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:836:27
+    |
+836 |         if unsafe { libc::ioctl(fd, eviocgbit(EV_ABS, ABS_BYTES), axes.as_mut_ptr()) } < 0 {
+    |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:846:31
+    |
+846 |             if unsafe { libc::ioctl(fd, eviocgabs(code as u16), &raw mut info) } < 0 {
+    |                               ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_NONBLOCK` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:931:37
+    |
+931 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                     ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:931:56
+    |
+931 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_NONBLOCK` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:944:37
+    |
+944 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                     ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:944:56
+    |
+944 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_NONBLOCK` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:957:41
+    |
+957 |                     .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                         ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:957:60
+    |
+957 |                     .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                                                            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/input/pad.rs:998:27
+    |
+998 |         if unsafe { libc::ioctl(self.event.as_raw_fd(), eviocgbit(ev, N), bits.as_mut_ptr()) } < 0 {
+    |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+    --> crates/pengvin-linux/src/input/pad.rs:1018:27
+     |
+1018 |         if unsafe { libc::ioctl(touchpad.as_raw_fd(), EVIOCGKEY, keys.as_mut_ptr()) } < 0 {
+     |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_NONBLOCK` in crate `libc`
+  --> crates/pengvin-linux/src/input/steam.rs:58:33
+   |
+58 |             .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+   |                                 ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+  --> crates/pengvin-linux/src/input/steam.rs:58:52
+   |
+58 |             .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+   |                                                    ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+  --> crates/pengvin-linux/src/input/steam.rs:62:27
+   |
+62 |         if unsafe { libc::ioctl(input.as_raw_fd(), HIDIOCGRAWINFO, id.as_mut_ptr()) } < 0 {
+   |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/input/steam.rs:138:31
+    |
+138 |             if unsafe { libc::ioctl(output.as_raw_fd(), HIDIOCSFEATURE_64, gamepad.as_ptr()) } != 64
+    |                               ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `clock_gettime` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/faults.rs:297:21
+    |
+297 |     (unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut time) } == 0)
+    |                     ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLOCK_MONOTONIC` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/faults.rs:297:41
+    |
+297 |     (unsafe { libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut time) } == 0)
+    |                                         ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mprotect` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/faults.rs:506:20
+    |
+506 |     unsafe { libc::mprotect(at as *mut c_void, end - at, prot) == 0 }
+    |                    ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_ERR` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/faults.rs:906:35
+    |
+906 |     if uc.uc_mcontext.gregs[libc::REG_ERR as usize] & WRITE_FAULT == 0 {
+    |                                   ^^^^^^^ not found in `libc`
+    |
+note: similarly named constant `SIG_ERR` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:246:1
+    |
+246 | pub const SIG_ERR: c_int = -1;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+    |
+906 -     if uc.uc_mcontext.gregs[libc::REG_ERR as usize] & WRITE_FAULT == 0 {
+906 +     if uc.uc_mcontext.gregs[libc::SIG_ERR as usize] & WRITE_FAULT == 0 {
+    |
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/faults.rs:912:50
+    |
+912 |     let instruction = uc.uc_mcontext.gregs[libc::REG_RIP as usize];
+    |                                                  ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+  --> crates/pengvin-linux/src/mem/dirty/kernel.rs:92:23
+   |
+92 |     let flags = libc::O_CLOEXEC | libc::O_NONBLOCK | UFFD_USER_MODE_ONLY;
+   |                       ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `O_NONBLOCK` in crate `libc`
+  --> crates/pengvin-linux/src/mem/dirty/kernel.rs:92:41
+   |
+92 |     let flags = libc::O_CLOEXEC | libc::O_NONBLOCK | UFFD_USER_MODE_ONLY;
+   |                                         ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+  --> crates/pengvin-linux/src/mem/dirty/kernel.rs:94:30
+   |
+94 |     let raw = unsafe { libc::syscall(libc::SYS_userfaultfd, flags) };
+   |                              ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_userfaultfd` in crate `libc`
+  --> crates/pengvin-linux/src/mem/dirty/kernel.rs:94:44
+   |
+94 |     let raw = unsafe { libc::syscall(libc::SYS_userfaultfd, flags) };
+   |                                            ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:106:23
+    |
+106 |     if unsafe { libc::ioctl(uffd.as_raw_fd(), UFFDIO_API, &mut api) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:151:23
+    |
+151 |     if unsafe { libc::ioctl(fds()?.uffd.as_raw_fd(), UFFDIO_REGISTER, &mut arg) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:182:23
+    |
+182 |     if unsafe { libc::ioctl(SIGNALLED.load(Ordering::Acquire), UFFDIO_REGISTER, &mut arg) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:197:33
+    |
+197 |     uffd >= 0 && unsafe { libc::ioctl(uffd, UFFDIO_WRITEPROTECT, &mut arg) } == 0
+    |                                 ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:240:32
+    |
+240 |         let n = unsafe { libc::ioctl(pagemap, PAGEMAP_SCAN, &mut arg) };
+    |                                ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `uname` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:289:22
+    |
+289 |             if libc::uname(name.as_mut_ptr()) != 0 {
+    |                      ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty/kernel.rs:502:23
+    |
+502 |     if unsafe { libc::ioctl(fds()?.uffd.as_raw_fd(), UFFDIO_WRITEPROTECT, &mut arg) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty.rs:594:40
+    |
+594 |     let writes = access.bits() & libc::PROT_WRITE != 0;
+    |                                        ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mprotect` in crate `libc`
+   --> crates/pengvin-linux/src/mem/dirty.rs:599:31
+    |
+599 |     let done = unsafe { libc::mprotect(at as *mut libc::c_void, end - at, access.bits()) == 0 };
+    |                               ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `dl_phdr_info` in crate `libc`
+  --> crates/pengvin-linux/src/mem/host.rs:26:22
+   |
+26 |     info: *mut libc::dl_phdr_info,
+   |                      ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PT_LOAD` in crate `libc`
+  --> crates/pengvin-linux/src/mem/host.rs:39:39
+   |
+39 |         .filter(|h| h.p_type == libc::PT_LOAD && h.p_memsz > 0)
+   |                                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `dl_iterate_phdr` in crate `libc`
+  --> crates/pengvin-linux/src/mem/host.rs:54:20
+   |
+54 |     unsafe { libc::dl_iterate_phdr(Some(each_image), (&raw mut visit).cast()) };
+   |                    ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:108:23
+    |
+108 |     if unsafe { libc::ioctl(maps.as_raw_fd(), PROCMAP_QUERY, &raw mut query) } != 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:111:23
+    |
+111 |     let prot = [libc::PROT_READ, libc::PROT_WRITE, libc::PROT_EXEC]
+    |                       ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:111:40
+    |
+111 |     let prot = [libc::PROT_READ, libc::PROT_WRITE, libc::PROT_EXEC]
+    |                                        ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_EXEC` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:111:58
+    |
+111 |     let prot = [libc::PROT_READ, libc::PROT_WRITE, libc::PROT_EXEC]
+    |                                                          ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_NONE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:115:21
+    |
+115 |         .fold(libc::PROT_NONE, |prot, (_, &bit)| prot | bit);
+    |                     ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:133:19
+    |
+133 |         has(libc::PROT_READ),
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:134:19
+    |
+134 |         has(libc::PROT_WRITE),
+    |                   ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_EXEC` in crate `libc`
+   --> crates/pengvin-linux/src/mem/host.rs:135:19
+    |
+135 |         has(libc::PROT_EXEC),
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_PRIVATE` in crate `libc`
+  --> crates/pengvin-linux/src/mem/mapping.rs:22:27
+   |
+22 |         let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE;
+   |                           ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_ANONYMOUS` in crate `libc`
+  --> crates/pengvin-linux/src/mem/mapping.rs:22:47
+   |
+22 |         let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE;
+   |                                               ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_NORESERVE` in crate `libc`
+  --> crates/pengvin-linux/src/mem/mapping.rs:22:69
+   |
+22 |         let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE;
+   |                                                                     ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+  --> crates/pengvin-linux/src/mem/mapping.rs:25:33
+   |
+25 |         let at = unsafe { libc::mmap(std::ptr::null_mut(), len, access.bits(), flags, -1, 0) };
+   |                                 ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FAILED` in crate `libc`
+  --> crates/pengvin-linux/src/mem/mapping.rs:26:24
+   |
+26 |         if at == libc::MAP_FAILED {
+   |                        ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mprotect` in crate `libc`
+  --> crates/pengvin-linux/src/mem/mapping.rs:47:19
+   |
+47 |             libc::mprotect(
+   |                   ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `munmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/mapping.rs:100:24
+    |
+100 |         unsafe { libc::munmap(self.at as *mut libc::c_void, self.len) };
+    |                        ^^^^^^ not found in `libc`
+    |
+note: function `crate::mem::table::munmap` exists but is inaccessible
+   --> crates/pengvin-linux/src/mem/table.rs:272:1
+    |
+272 | fn munmap(at: usize, len: usize) -> bool {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+  --> crates/pengvin-linux/src/mem/own.rs:63:15
+   |
+63 |         libc::PROT_READ,
+   |               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+  --> crates/pengvin-linux/src/mem/own.rs:86:15
+   |
+86 |         libc::PROT_WRITE,
+   |               ^^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+  --> crates/pengvin-linux/src/mem/own.rs:89:31
+   |
+89 |             let local = libc::iovec {
+   |                               ^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+  --> crates/pengvin-linux/src/mem/own.rs:93:32
+   |
+93 |             let remote = libc::iovec {
+   |                                ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `process_vm_writev` in crate `libc`
+   --> crates/pengvin-linux/src/mem/own.rs:101:36
+    |
+101 |                     unsafe { libc::process_vm_writev(libc::getpid(), &local, 1, &remote, 1, 0) };
+    |                                    ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_SHARED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:130:31
+    |
+130 |             let flags = libc::MAP_SHARED | libc::MAP_FIXED;
+    |                               ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:130:50
+    |
+130 |             let flags = libc::MAP_SHARED | libc::MAP_FIXED;
+    |                                                  ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:133:38
+    |
+133 |             let got = unsafe { libc::mmap(to, piece.len, prot, flags, fd, from) };
+    |                                      ^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:140:28
+    |
+140 |             unsafe { libc::mmap(std::ptr::null_mut(), span, prot, libc::MAP_SHARED, fd, from) };
+    |                            ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_SHARED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:140:73
+    |
+140 |             unsafe { libc::mmap(std::ptr::null_mut(), span, prot, libc::MAP_SHARED, fd, from) };
+    |                                                                         ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FAILED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:141:27
+    |
+141 |         if aside == libc::MAP_FAILED {
+    |                           ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MREMAP_MAYMOVE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:145:27
+    |
+145 |         let flags = libc::MREMAP_MAYMOVE | libc::MREMAP_FIXED;
+    |                           ^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MREMAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:145:50
+    |
+145 |         let flags = libc::MREMAP_MAYMOVE | libc::MREMAP_FIXED;
+    |                                                  ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mremap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:148:36
+    |
+148 |         let moved = unsafe { libc::mremap(part, piece.len, piece.len, flags, to) } == to;
+    |                                    ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `munmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:152:24
+    |
+152 |         unsafe { libc::munmap(aside, left) };
+    |                        ^^^^^^ not found in `libc`
+    |
+help: consider importing this function
+    |
+  1 + use crate::mem::table::munmap;
+    |
+help: if you import `munmap`, refer to it directly
+    |
+152 -         unsafe { libc::munmap(aside, left) };
+152 +         unsafe { munmap(aside, left) };
+    |
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:192:45
+    |
+192 |             None => (hold_at(at, len, libc::MAP_FIXED) == at)
+    |                                             ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:454:53
+    |
+454 |                 if mapped && hold_at(at, len, libc::MAP_FIXED) != at {
+    |                                                     ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:517:66
+    |
+517 |             if mapped && hold_at(range.start, range.len(), libc::MAP_FIXED) != range.start {
+    |                                                                  ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:552:62
+    |
+552 |                 if run.mapped() && hold_at(start, len, libc::MAP_FIXED) != start {
+    |                                                              ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MFD_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table/stores.rs:580:52
+    |
+580 |     let file = super::memfd(c"title memory", libc::MFD_CLOEXEC, bytes)
+    |                                                    ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_NONE` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:33:35
+   |
+33 |             Access::None => libc::PROT_NONE,
+   |                                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:34:35
+   |
+34 |             Access::Read => libc::PROT_READ,
+   |                                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:35:40
+   |
+35 |             Access::ReadWrite => libc::PROT_READ | libc::PROT_WRITE,
+   |                                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:35:58
+   |
+35 |             Access::ReadWrite => libc::PROT_READ | libc::PROT_WRITE,
+   |                                                          ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:36:42
+   |
+36 |             Access::ReadExecute => libc::PROT_READ | libc::PROT_EXEC,
+   |                                          ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_EXEC` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:36:60
+   |
+36 |             Access::ReadExecute => libc::PROT_READ | libc::PROT_EXEC,
+   |                                                            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:37:47
+   |
+37 |             Access::ReadWriteExecute => libc::PROT_READ | libc::PROT_WRITE | libc::PROT_EXEC,
+   |                                               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:37:65
+   |
+37 |             Access::ReadWriteExecute => libc::PROT_READ | libc::PROT_WRITE | libc::PROT_EXEC,
+   |                                                                 ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_EXEC` in crate `libc`
+  --> crates/pengvin-linux/src/mem/table.rs:37:84
+   |
+37 |             Access::ReadWriteExecute => libc::PROT_READ | libc::PROT_WRITE | libc::PROT_EXEC,
+   |                                                                                    ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_PRIVATE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:259:23
+    |
+259 |     let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE | flags;
+    |                       ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_ANONYMOUS` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:259:43
+    |
+259 |     let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE | flags;
+    |                                           ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_NORESERVE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:259:65
+    |
+259 |     let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE | flags;
+    |                                                                 ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:262:30
+    |
+262 |     let got = unsafe { libc::mmap(at as *mut c_void, len, libc::PROT_NONE, flags, -1, 0) };
+    |                              ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_NONE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:262:65
+    |
+262 |     let got = unsafe { libc::mmap(at as *mut c_void, len, libc::PROT_NONE, flags, -1, 0) };
+    |                                                                 ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FAILED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:263:21
+    |
+263 |     if got == libc::MAP_FAILED {
+    |                     ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `munmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:275:20
+    |
+275 |     unsafe { libc::munmap(at as *mut c_void, len) == 0 }
+    |                    ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED_NOREPLACE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:338:42
+    |
+338 |         let got = hold_at(at, len, libc::MAP_FIXED_NOREPLACE);
+    |                                          ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED_NOREPLACE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:446:57
+    |
+446 |                 let got = hold_at(at, start - at, libc::MAP_FIXED_NOREPLACE);
+    |                                                         ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED_NOREPLACE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:496:54
+    |
+496 |                     let got = hold_at(at, len, libc::MAP_FIXED_NOREPLACE);
+    |                                                      ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:547:45
+    |
+547 |             hold_at(base, end - base, libc::MAP_FIXED) == base
+    |                                             ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_PRIVATE` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:805:35
+    |
+805 |                 let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_FIXED;
+    |                                   ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_ANONYMOUS` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:805:55
+    |
+805 |                 let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_FIXED;
+    |                                                       ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:805:77
+    |
+805 |                 let flags = libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_FIXED;
+    |                                                                             ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:809:36
+    |
+809 |                     unsafe { libc::mmap(start as *mut c_void, n, access.bits(), flags, -1, 0) };
+    |                                    ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:826:49
+    |
+826 |                         hold_at(start, n, libc::MAP_FIXED) == start
+    |                                                 ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FIXED` in crate `libc`
+   --> crates/pengvin-linux/src/mem/table.rs:867:56
+    |
+867 |             if hold_at(range.start, range.len(), libc::MAP_FIXED) != range.start {
+    |                                                        ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+  --> crates/pengvin-linux/src/mem.rs:53:26
+   |
+53 |             (b'r', libc::PROT_READ),
+   |                          ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+  --> crates/pengvin-linux/src/mem.rs:54:26
+   |
+54 |             (b'w', libc::PROT_WRITE),
+   |                          ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_EXEC` in crate `libc`
+  --> crates/pengvin-linux/src/mem.rs:55:26
+   |
+55 |             (b'x', libc::PROT_EXEC),
+   |                          ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_NONE` in crate `libc`
+  --> crates/pengvin-linux/src/mem.rs:60:21
+   |
+60 |         .fold(libc::PROT_NONE, |p, (_, &(_, bit))| p | bit);
+   |                     ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mprotect` in crate `libc`
+  --> crates/pengvin-linux/src/mem.rs:77:23
+   |
+77 |     if unsafe { libc::mprotect(range.start as *mut libc::c_void, range.len(), prot) } == 0 {
+   |                       ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+   --> crates/pengvin-linux/src/mem.rs:158:33
+    |
+158 |         .map(|(_, p)| p | libc::PROT_READ | libc::PROT_WRITE)
+    |                                 ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+   --> crates/pengvin-linux/src/mem.rs:158:51
+    |
+158 |         .map(|(_, p)| p | libc::PROT_READ | libc::PROT_WRITE)
+    |                                                   ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `IFF_LOOPBACK` in crate `libc`
+  --> crates/pengvin-linux/src/net.rs:18:29
+   |
+18 |         self.flags & (libc::IFF_LOOPBACK as u32) != 0
+   |                             ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `IFF_UP` in crate `libc`
+  --> crates/pengvin-linux/src/net.rs:22:29
+   |
+22 |         self.flags & (libc::IFF_UP as u32) != 0
+   |                             ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `ifaddrs` in crate `libc`
+  --> crates/pengvin-linux/src/net.rs:33:30
+   |
+33 |     let mut head: *mut libc::ifaddrs = null_mut();
+   |                              ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `getifaddrs` in crate `libc`
+  --> crates/pengvin-linux/src/net.rs:35:23
+   |
+35 |     if unsafe { libc::getifaddrs(&mut head) } != 0 {
+   |                       ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `ifaddrs` in crate `libc`
+  --> crates/pengvin-linux/src/net.rs:38:29
+   |
+38 |     struct Guard(*mut libc::ifaddrs);
+   |                             ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `freeifaddrs` in crate `libc`
+  --> crates/pengvin-linux/src/net.rs:43:32
+   |
+43 |                 unsafe { libc::freeifaddrs(self.0) };
+   |                                ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `IFF_UP` in crate `libc`
+   --> crates/pengvin-linux/src/net.rs:101:22
+    |
+101 |     if flags & libc::IFF_UP == 0 {
+    |                      ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `IFF_UP` in crate `libc`
+   --> crates/pengvin-linux/src/net.rs:102:70
+    |
+102 |         sys::set_interface_flags(socket.as_fd(), "lo", flags | libc::IFF_UP)
+    |                                                                      ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `fcntl` in crate `libc`
+  --> crates/pengvin-linux/src/programs.rs:65:27
+   |
+65 |                     libc::fcntl(SOCKET, libc::F_SETFD, 0)
+   |                           ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `F_SETFD` in crate `libc`
+  --> crates/pengvin-linux/src/programs.rs:65:47
+   |
+65 |                     libc::fcntl(SOCKET, libc::F_SETFD, 0)
+   |                                               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `close_range` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:180:15
+    |
+180 |         libc::close_range(SOCKET as u32 + 1, u32::MAX, 0);
+    |               ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `fcntl` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:181:15
+    |
+181 |         libc::fcntl(SOCKET, libc::F_SETFD, libc::FD_CLOEXEC);
+    |               ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `F_SETFD` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:181:35
+    |
+181 |         libc::fcntl(SOCKET, libc::F_SETFD, libc::FD_CLOEXEC);
+    |                                   ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `FD_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:181:50
+    |
+181 |         libc::fcntl(SOCKET, libc::F_SETFD, libc::FD_CLOEXEC);
+    |                                                  ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `fcntl` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:258:35
+    |
+258 |                 let aside = libc::fcntl(write, libc::F_DUPFD_CLOEXEC, aside_from);
+    |                                   ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `F_DUPFD_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:258:54
+    |
+258 |                 let aside = libc::fcntl(write, libc::F_DUPFD_CLOEXEC, aside_from);
+    |                                                      ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `socketpair` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:279:15
+    |
+279 |         libc::socketpair(
+    |               ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `AF_UNIX` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:280:19
+    |
+280 |             libc::AF_UNIX,
+    |                   ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SOCK_SEQPACKET` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:281:19
+    |
+281 |             libc::SOCK_SEQPACKET | libc::SOCK_CLOEXEC,
+    |                   ^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SOCK_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:281:42
+    |
+281 |             libc::SOCK_SEQPACKET | libc::SOCK_CLOEXEC,
+    |                                          ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pipe2` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:297:23
+    |
+297 |     if unsafe { libc::pipe2(fds.as_mut_ptr(), libc::O_CLOEXEC) } < 0 {
+    |                       ^^^^^ not found in `libc`
+    |
+note: similarly named function `pipe` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:558:5
+    |
+558 |     pub fn pipe(fds: *mut c_int, psize: c_uint, textmode: c_int) -> c_int;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+297 -     if unsafe { libc::pipe2(fds.as_mut_ptr(), libc::O_CLOEXEC) } < 0 {
+297 +     if unsafe { libc::pipe(fds.as_mut_ptr(), libc::O_CLOEXEC) } < 0 {
+    |
+
+error[E0425]: cannot find value `O_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:297:53
+    |
+297 |     if unsafe { libc::pipe2(fds.as_mut_ptr(), libc::O_CLOEXEC) } < 0 {
+    |                                                     ^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:312:25
+    |
+312 |     let mut iov = libc::iovec {
+    |                         ^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `msghdr` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:317:24
+    |
+317 |     let mut msg: libc::msghdr = unsafe { std::mem::zeroed() };
+    |                        ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_FIRSTHDR` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:325:32
+    |
+325 |             let header = libc::CMSG_FIRSTHDR(&msg);
+    |                                ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SOL_SOCKET` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:326:42
+    |
+326 |             (*header).cmsg_level = libc::SOL_SOCKET;
+    |                                          ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SCM_RIGHTS` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:327:41
+    |
+327 |             (*header).cmsg_type = libc::SCM_RIGHTS;
+    |                                         ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_LEN` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:328:40
+    |
+328 |             (*header).cmsg_len = libc::CMSG_LEN(size_of_val(fds) as u32) as _;
+    |                                        ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_DATA` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:329:63
+    |
+329 |             std::ptr::copy_nonoverlapping(fds.as_ptr(), libc::CMSG_DATA(header).cast(), fds.len());
+    |                                                               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sendmsg` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:333:23
+    |
+333 |     if unsafe { libc::sendmsg(socket, &msg, libc::MSG_NOSIGNAL) } < 0 {
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MSG_NOSIGNAL` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:333:51
+    |
+333 |     if unsafe { libc::sendmsg(socket, &msg, libc::MSG_NOSIGNAL) } < 0 {
+    |                                                   ^^^^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:344:25
+    |
+344 |     let mut iov = libc::iovec {
+    |                         ^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `msghdr` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:349:24
+    |
+349 |     let mut msg: libc::msghdr = unsafe { std::mem::zeroed() };
+    |                        ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `recvmsg` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:356:34
+    |
+356 |         let got = unsafe { libc::recvmsg(socket, &mut msg, libc::MSG_CMSG_CLOEXEC) };
+    |                                  ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MSG_CMSG_CLOEXEC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:356:66
+    |
+356 |         let got = unsafe { libc::recvmsg(socket, &mut msg, libc::MSG_CMSG_CLOEXEC) };
+    |                                                                  ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_FIRSTHDR` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:368:32
+    |
+368 |         let mut header = libc::CMSG_FIRSTHDR(&msg);
+    |                                ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SOL_SOCKET` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:370:46
+    |
+370 |             if (*header).cmsg_level == libc::SOL_SOCKET && (*header).cmsg_type == libc::SCM_RIGHTS {
+    |                                              ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SCM_RIGHTS` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:370:89
+    |
+370 |             if (*header).cmsg_level == libc::SOL_SOCKET && (*header).cmsg_type == libc::SCM_RIGHTS {
+    |                                                                                         ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_DATA` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:371:34
+    |
+371 |                 let data = libc::CMSG_DATA(header).cast::<RawFd>();
+    |                                  ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_LEN` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:373:58
+    |
+373 |                     ((*header).cmsg_len as usize - libc::CMSG_LEN(0) as usize) / size_of::<RawFd>();
+    |                                                          ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_NXTHDR` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:378:28
+    |
+378 |             header = libc::CMSG_NXTHDR(&msg, header);
+    |                            ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MSG_TRUNC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:381:38
+    |
+381 |     let cut = msg.msg_flags & (libc::MSG_TRUNC | libc::MSG_CTRUNC) != 0;
+    |                                      ^^^^^^^^^ not found in `libc`
+    |
+note: similarly named constant `O_TRUNC` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:124:1
+    |
+124 | pub const O_TRUNC: c_int = 0x0200;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+    |
+381 -     let cut = msg.msg_flags & (libc::MSG_TRUNC | libc::MSG_CTRUNC) != 0;
+381 +     let cut = msg.msg_flags & (libc::O_TRUNC | libc::MSG_CTRUNC) != 0;
+    |
+
+error[E0425]: cannot find value `MSG_CTRUNC` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:381:56
+    |
+381 |     let cut = msg.msg_flags & (libc::MSG_TRUNC | libc::MSG_CTRUNC) != 0;
+    |                                                        ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function, tuple struct or tuple variant `CMSG_SPACE` in crate `libc`
+   --> crates/pengvin-linux/src/programs.rs:393:20
+    |
+393 |     unsafe { libc::CMSG_SPACE((fds * size_of::<RawFd>()) as u32) as usize }
+    |                    ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:11:20
+   |
+11 |     unsafe { libc::syscall(libc::SYS_gettid) as u32 }
+   |                    ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_gettid` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:11:34
+   |
+11 |     unsafe { libc::syscall(libc::SYS_gettid) as u32 }
+   |                                  ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sysconf` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:16:20
+    |
+ 16 |     unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
+    |                    ^^^^^^^ not found in `libc`
+    |
+note: similarly named function `sscanf` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:288:13
+    |
+288 |             pub fn sscanf(buffer: *const c_char, format: *const c_char, ...) -> c_int;
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 16 -     unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
+ 16 +     unsafe { libc::sscanf(libc::_SC_PAGESIZE) as usize }
+    |
+
+error[E0425]: cannot find value `_SC_PAGESIZE` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:16:34
+   |
+16 |     unsafe { libc::sysconf(libc::_SC_PAGESIZE) as usize }
+   |                                  ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `getuid` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:21:20
+    |
+ 21 |     unsafe { libc::getuid() }
+    |                    ^^^^^^ not found in `libc`
+    |
+note: similarly named function `getpid` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:550:5
+    |
+550 |     pub fn getpid() -> c_int;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 21 -     unsafe { libc::getuid() }
+ 21 +     unsafe { libc::getpid() }
+    |
+
+error[E0425]: cannot find function `geteuid` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:26:20
+    |
+ 26 |     unsafe { libc::geteuid() }
+    |                    ^^^^^^^ not found in `libc`
+    |
+note: similarly named function `getpid` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:550:5
+    |
+550 |     pub fn getpid() -> c_int;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 26 -     unsafe { libc::geteuid() }
+ 26 +     unsafe { libc::getpid() }
+    |
+
+error[E0425]: cannot find function `getegid` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:31:20
+    |
+ 31 |     unsafe { libc::getegid() }
+    |                    ^^^^^^^ not found in `libc`
+    |
+note: similarly named function `getpid` defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:550:5
+    |
+550 |     pub fn getpid() -> c_int;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a function with a similar name exists
+    |
+ 31 -     unsafe { libc::getegid() }
+ 31 +     unsafe { libc::getpid() }
+    |
+
+error[E0425]: cannot find value `CPU_SETSIZE` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:35:32
+   |
+35 | pub type CpuMask = [u64; libc::CPU_SETSIZE as usize / 64];
+   |                                ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sched_getaffinity` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:40:23
+   |
+40 |     if unsafe { libc::sched_getaffinity(tid, size_of_val(&mask), mask.as_mut_ptr().cast()) } != 0 {
+   |                       ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sched_setaffinity` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:48:23
+   |
+48 |     if unsafe { libc::sched_setaffinity(tid, size_of_val(mask), mask.as_ptr().cast()) } != 0 {
+   |                       ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:58:16
+   |
+58 |         *libc::__errno_location() = 0;
+   |                ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `getpriority` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:59:15
+   |
+59 |         libc::getpriority(libc::PRIO_PROCESS, tid)
+   |               ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PRIO_PROCESS` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:59:33
+   |
+59 |         libc::getpriority(libc::PRIO_PROCESS, tid)
+   |                                 ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `setpriority` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:70:23
+   |
+70 |     if unsafe { libc::setpriority(libc::PRIO_PROCESS, tid, nice) } != 0 {
+   |                       ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PRIO_PROCESS` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:70:41
+   |
+70 |     if unsafe { libc::setpriority(libc::PRIO_PROCESS, tid, nice) } != 0 {
+   |                                         ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `__rlimit_resource_t` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:76:31
+   |
+76 | pub fn rlimit(resource: libc::__rlimit_resource_t) -> io::Result<(u64, u64)> {
+   |                               ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `rlimit` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:77:27
+   |
+77 |     let mut limit = libc::rlimit {
+   |                           ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `getrlimit` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:82:23
+   |
+82 |     if unsafe { libc::getrlimit(resource, &mut limit) } != 0 {
+   |                       ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `prctl` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:90:32
+   |
+90 |     let slack = unsafe { libc::prctl(libc::PR_GET_TIMERSLACK, 0, 0, 0, 0) };
+   |                                ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PR_GET_TIMERSLACK` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:90:44
+   |
+90 |     let slack = unsafe { libc::prctl(libc::PR_GET_TIMERSLACK, 0, 0, 0, 0) };
+   |                                            ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `prctl` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:99:23
+   |
+99 |     if unsafe { libc::prctl(libc::PR_SET_TIMERSLACK, ns as libc::c_ulong, 0, 0, 0) } != 0 {
+   |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PR_SET_TIMERSLACK` in crate `libc`
+  --> crates/pengvin-linux/src/sys.rs:99:35
+   |
+99 |     if unsafe { libc::prctl(libc::PR_SET_TIMERSLACK, ns as libc::c_ulong, 0, 0, 0) } != 0 {
+   |                                   ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sched_attr` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:107:32
+    |
+107 |     let size = size_of::<libc::sched_attr>() as u32;
+    |                                ^^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `sched_attr` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:108:26
+    |
+108 |     let mut attr = libc::sched_attr {
+    |                          ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:118:23
+    |
+118 |     if unsafe { libc::syscall(libc::SYS_sched_getattr, tid, &mut attr, size, 0) } != 0 {
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_sched_getattr` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:118:37
+    |
+118 |     if unsafe { libc::syscall(libc::SYS_sched_getattr, tid, &mut attr, size, 0) } != 0 {
+    |                                     ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0531]: cannot find unit struct, unit variant or constant `SCHED_OTHER` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:121:50
+    |
+121 |     if !matches!(attr.sched_policy as i32, libc::SCHED_OTHER | libc::SCHED_BATCH)
+    |                                                  ^^^^^^^^^^^ not found in `libc`
+
+error[E0531]: cannot find unit struct, unit variant or constant `SCHED_BATCH` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:121:70
+    |
+121 |     if !matches!(attr.sched_policy as i32, libc::SCHED_OTHER | libc::SCHED_BATCH)
+    |                                                                      ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SCHED_FLAG_RESET_ON_FORK` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:127:31
+    |
+127 |     attr.sched_flags &= libc::SCHED_FLAG_RESET_ON_FORK as u64;
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:129:23
+    |
+129 |     if unsafe { libc::syscall(libc::SYS_sched_setattr, tid, &attr, 0) } != 0 {
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_sched_setattr` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:129:37
+    |
+129 |     if unsafe { libc::syscall(libc::SYS_sched_setattr, tid, &attr, 0) } != 0 {
+    |                                     ^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pthread_setname_np` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:138:26
+    |
+138 |     match unsafe { libc::pthread_setname_np(libc::pthread_self(), name.as_ptr()) } {
+    |                          ^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pthread_self` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:138:51
+    |
+138 |     match unsafe { libc::pthread_setname_np(libc::pthread_self(), name.as_ptr()) } {
+    |                                                   ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `unshare` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:148:23
+    |
+148 |     if unsafe { libc::unshare(libc::CLONE_NEWUSER | libc::CLONE_NEWNET) } != 0 {
+    |                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLONE_NEWUSER` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:148:37
+    |
+148 |     if unsafe { libc::unshare(libc::CLONE_NEWUSER | libc::CLONE_NEWNET) } != 0 {
+    |                                     ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `CLONE_NEWNET` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:148:59
+    |
+148 |     if unsafe { libc::unshare(libc::CLONE_NEWUSER | libc::CLONE_NEWNET) } != 0 {
+    |                                                           ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `pthread_attr_t` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:160:29
+    |
+160 |         let mut attr: libc::pthread_attr_t = std::mem::zeroed();
+    |                             ^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pthread_getattr_np` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:161:21
+    |
+161 |         match libc::pthread_getattr_np(libc::pthread_self(), &mut attr) {
+    |                     ^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pthread_self` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:161:46
+    |
+161 |         match libc::pthread_getattr_np(libc::pthread_self(), &mut attr) {
+    |                                              ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pthread_attr_getstack` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:163:34
+    |
+163 |                 let code = libc::pthread_attr_getstack(&attr, &mut address, &mut size);
+    |                                  ^^^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `pthread_attr_destroy` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:164:23
+    |
+164 |                 libc::pthread_attr_destroy(&mut attr);
+    |                       ^^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `memfd_create` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:181:24
+    |
+181 |         let fd = libc::memfd_create(name.as_ptr(), flags);
+    |                        ^^^^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:195:23
+    |
+195 |     let local = libc::iovec {
+    |                       ^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:199:24
+    |
+199 |     let remote = libc::iovec {
+    |                        ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `process_vm_readv` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:205:31
+    |
+205 |     let read = unsafe { libc::process_vm_readv(libc::getpid(), &local, 1, &remote, 1, 0) };
+    |                               ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `ifreq` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:277:54
+    |
+277 | fn interface_request(name: &str) -> io::Result<libc::ifreq> {
+    |                                                      ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `IFNAMSIZ` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:278:28
+    |
+278 |     if name.len() >= libc::IFNAMSIZ || name.bytes().any(|b| b == 0) {
+    |                            ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `ifreq` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:282:28
+    |
+282 |     let mut request: libc::ifreq = unsafe { std::mem::zeroed() };
+    |                            ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:292:23
+    |
+292 |     if unsafe { libc::ioctl(socket.as_raw_fd(), libc::SIOCGIFFLAGS as _, &mut request) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SIOCGIFFLAGS` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:292:55
+    |
+292 |     if unsafe { libc::ioctl(socket.as_raw_fd(), libc::SIOCGIFFLAGS as _, &mut request) } < 0 {
+    |                                                       ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:303:23
+    |
+303 |     if unsafe { libc::ioctl(socket.as_raw_fd(), libc::SIOCSIFFLAGS as _, &request) } < 0 {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SIOCSIFFLAGS` in crate `libc`
+   --> crates/pengvin-linux/src/sys.rs:303:55
+    |
+303 |     if unsafe { libc::ioctl(socket.as_raw_fd(), libc::SIOCSIFFLAGS as _, &request) } < 0 {
+    |                                                       ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:58:30
+   |
+58 |             rip: gregs[libc::REG_RIP as usize] as u64,
+   |                              ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RAX` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:65:11
+   |
+65 |     libc::REG_RAX as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RCX` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:66:11
+   |
+66 |     libc::REG_RCX as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RDX` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:67:11
+   |
+67 |     libc::REG_RDX as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RBX` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:68:11
+   |
+68 |     libc::REG_RBX as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSP` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:69:11
+   |
+69 |     libc::REG_RSP as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RBP` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:70:11
+   |
+70 |     libc::REG_RBP as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSI` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:71:11
+   |
+71 |     libc::REG_RSI as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RDI` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:72:11
+   |
+72 |     libc::REG_RDI as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R8` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:73:11
+   |
+73 |     libc::REG_R8 as usize,
+   |           ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R9` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:74:11
+   |
+74 |     libc::REG_R9 as usize,
+   |           ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R10` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:75:11
+   |
+75 |     libc::REG_R10 as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R11` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:76:11
+   |
+76 |     libc::REG_R11 as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R12` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:77:11
+   |
+77 |     libc::REG_R12 as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R13` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:78:11
+   |
+78 |     libc::REG_R13 as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R14` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:79:11
+   |
+79 |     libc::REG_R14 as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R15` in crate `libc`
+  --> crates/pengvin-linux/src/thread/collect.rs:80:11
+   |
+80 |     libc::REG_R15 as usize,
+   |           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:139:28
+    |
+139 |         let mut old: libc::sigaction = std::mem::zeroed();
+    |                            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:140:15
+    |
+140 |         libc::sigaction(sig, std::ptr::null(), &mut old);
+    |               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:147:31
+    |
+147 |         let mut action: libc::sigaction = std::mem::zeroed();
+    |                               ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SA_SIGINFO` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:149:33
+    |
+149 |         action.sa_flags = libc::SA_SIGINFO | libc::SA_RESTART | libc::SA_ONSTACK;
+    |                                 ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SA_RESTART` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:149:52
+    |
+149 |         action.sa_flags = libc::SA_SIGINFO | libc::SA_RESTART | libc::SA_ONSTACK;
+    |                                                    ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SA_ONSTACK` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:149:71
+    |
+149 |         action.sa_flags = libc::SA_SIGINFO | libc::SA_RESTART | libc::SA_ONSTACK;
+    |                                                                       ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigfillset` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:150:15
+    |
+150 |         libc::sigfillset(&mut action.sa_mask);
+    |               ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `sigaction` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:151:18
+    |
+151 |         if libc::sigaction(sig, &action, std::ptr::null_mut()) != 0 {
+    |                  ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:154:31
+    |
+154 |                 errno: *libc::__errno_location(),
+    |                               ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:167:28
+    |
+167 |         let errno = *libc::__errno_location();
+    |                            ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `__errno_location` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:169:16
+    |
+169 |         *libc::__errno_location() = errno;
+    |                ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SI_QUEUE` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:178:34
+    |
+178 |         if info.si_code != libc::SI_QUEUE || info.si_pid() != std::process::id() as i32 {
+    |                                  ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:205:47
+    |
+205 |     let remote = (buffer + CAP) as *mut libc::iovec;
+    |                                               ^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:212:39
+    |
+212 |             remote.add(n).write(libc::iovec {
+    |                                       ^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `iovec` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:220:23
+    |
+220 |     let local = libc::iovec {
+    |                       ^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `process_vm_readv` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:225:31
+    |
+225 |     let read = unsafe { libc::process_vm_readv(pid, &local, 1, remote, n as libc::c_ulong, 0) };
+    |                               ^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_futex` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:307:12
+    |
+307 |     (libc::SYS_futex, "futex"),
+    |            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_epoll_wait` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:308:12
+    |
+308 |     (libc::SYS_epoll_wait, "epoll_wait"),
+    |            ^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_epoll_pwait` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:309:12
+    |
+309 |     (libc::SYS_epoll_pwait, "epoll_pwait"),
+    |            ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_poll` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:310:12
+    |
+310 |     (libc::SYS_poll, "poll"),
+    |            ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_ppoll` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:311:12
+    |
+311 |     (libc::SYS_ppoll, "ppoll"),
+    |            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_read` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:312:12
+    |
+312 |     (libc::SYS_read, "read"),
+    |            ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_nanosleep` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:313:12
+    |
+313 |     (libc::SYS_nanosleep, "nanosleep"),
+    |            ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_clock_nanosleep` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:314:12
+    |
+314 |     (libc::SYS_clock_nanosleep, "clock_nanosleep"),
+    |            ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_ioctl` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:315:12
+    |
+315 |     (libc::SYS_ioctl, "ioctl"),
+    |            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_rt_sigtimedwait` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:316:12
+    |
+316 |     (libc::SYS_rt_sigtimedwait, "rt_sigtimedwait"),
+    |            ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_io_uring_enter` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:317:12
+    |
+317 |     (libc::SYS_io_uring_enter, "io_uring_enter"),
+    |            ^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_select` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:318:12
+    |
+318 |     (libc::SYS_select, "select"),
+    |            ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_pselect6` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:319:12
+    |
+319 |     (libc::SYS_pselect6, "pselect6"),
+    |            ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_wait4` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:320:12
+    |
+320 |     (libc::SYS_wait4, "wait4"),
+    |            ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `pid_t` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:387:16
+    |
+387 |     pid: libc::pid_t,
+    |                ^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `uid_t` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:388:16
+    |
+388 |     uid: libc::uid_t,
+    |                ^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `pid_t` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:395:20
+    |
+395 | fn send(pid: libc::pid_t, tid: i32, sig: c_int, value: u64) -> Result<(), i32> {
+    |                    ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SI_QUEUE` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:399:21
+    |
+399 |         code: libc::SI_QUEUE,
+    |                     ^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:408:15
+    |
+408 |         libc::syscall(
+    |               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_rt_tgsigqueueinfo` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:409:19
+    |
+409 |             libc::SYS_rt_tgsigqueueinfo,
+    |                   ^^^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `mmap` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:468:15
+    |
+468 |         libc::mmap(
+    |               ^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_READ` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:471:19
+    |
+471 |             libc::PROT_READ | libc::PROT_WRITE,
+    |                   ^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PROT_WRITE` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:471:37
+    |
+471 |             libc::PROT_READ | libc::PROT_WRITE,
+    |                                     ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_PRIVATE` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:472:19
+    |
+472 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE,
+    |                   ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_ANONYMOUS` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:472:39
+    |
+472 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE,
+    |                                       ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_NORESERVE` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:472:61
+    |
+472 |             libc::MAP_PRIVATE | libc::MAP_ANONYMOUS | libc::MAP_NORESERVE,
+    |                                                             ^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `MAP_FAILED` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:477:23
+    |
+477 |     if areas == libc::MAP_FAILED {
+    |                       ^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `munmap` in crate `libc`
+   --> crates/pengvin-linux/src/thread/collect.rs:552:28
+    |
+552 |             unsafe { libc::munmap(area(k) as *mut c_void, AREA) };
+    |                            ^^^^^^ not found in `libc`
+    |
+note: function `crate::mem::table::munmap` exists but is inaccessible
+   --> crates/pengvin-linux/src/mem/table.rs:272:1
+    |
+272 | fn munmap(at: usize, len: usize) -> bool {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find type `dl_phdr_info` in crate `libc`
+   --> crates/pengvin-linux/src/thread/unwind.rs:106:22
+    |
+106 |     info: *mut libc::dl_phdr_info,
+    |                      ^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PT_LOAD` in crate `libc`
+   --> crates/pengvin-linux/src/thread/unwind.rs:117:39
+    |
+117 |         .filter(|h| h.p_type == libc::PT_LOAD)
+    |                                       ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `PT_GNU_EH_FRAME` in crate `libc`
+   --> crates/pengvin-linux/src/thread/unwind.rs:122:37
+    |
+122 |         .find(|h| h.p_type == libc::PT_GNU_EH_FRAME)
+    |                                     ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `dl_iterate_phdr` in crate `libc`
+   --> crates/pengvin-linux/src/thread/unwind.rs:174:24
+    |
+174 |         unsafe { libc::dl_iterate_phdr(Some(each_object), (&mut out as *mut Vec<Object>).cast()) };
+    |                        ^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0422]: cannot find struct, variant or union type `Dl_info` in crate `libc`
+   --> crates/pengvin-linux/src/thread/unwind.rs:192:30
+    |
+192 |         let mut info = libc::Dl_info {
+    |                              ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `dladdr` in crate `libc`
+   --> crates/pengvin-linux/src/thread/unwind.rs:199:27
+    |
+199 |         if unsafe { libc::dladdr(lookup as *const c_void, &mut info) } != 0
+    |                           ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `RLIMIT_NICE` in crate `libc`
+   --> crates/pengvin-linux/src/thread.rs:371:38
+    |
+371 |     let (cur, _) = sys::rlimit(libc::RLIMIT_NICE).ok().filter(|&(cur, _)| cur != 0)?;
+    |                                      ^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find function `syscall` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:269:15
+    |
+269 |         libc::syscall(
+    |               ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `SYS_perf_event_open` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:270:19
+    |
+270 |             libc::SYS_perf_event_open,
+    |                   ^^^^^^^^^^^^^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find type `pid_t` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:272:26
+    |
+272 |             tid as libc::pid_t,
+    |                          ^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RAX` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:467:24
+    |
+467 |     regs.rax = g[libc::REG_RAX as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RCX` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:468:24
+    |
+468 |     regs.rcx = g[libc::REG_RCX as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RDX` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:469:24
+    |
+469 |     regs.rdx = g[libc::REG_RDX as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RBX` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:470:24
+    |
+470 |     regs.rbx = g[libc::REG_RBX as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSP` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:471:24
+    |
+471 |     regs.rsp = g[libc::REG_RSP as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RBP` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:472:24
+    |
+472 |     regs.rbp = g[libc::REG_RBP as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RSI` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:473:24
+    |
+473 |     regs.rsi = g[libc::REG_RSI as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RDI` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:474:24
+    |
+474 |     regs.rdi = g[libc::REG_RDI as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R8` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:475:23
+    |
+475 |     regs.r8 = g[libc::REG_R8 as usize] as u64;
+    |                       ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R9` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:476:23
+    |
+476 |     regs.r9 = g[libc::REG_R9 as usize] as u64;
+    |                       ^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R10` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:477:24
+    |
+477 |     regs.r10 = g[libc::REG_R10 as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R11` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:478:24
+    |
+478 |     regs.r11 = g[libc::REG_R11 as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R12` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:479:24
+    |
+479 |     regs.r12 = g[libc::REG_R12 as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R13` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:480:24
+    |
+480 |     regs.r13 = g[libc::REG_R13 as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R14` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:481:24
+    |
+481 |     regs.r14 = g[libc::REG_R14 as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_R15` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:482:24
+    |
+482 |     regs.r15 = g[libc::REG_R15 as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_RIP` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:483:24
+    |
+483 |     regs.rip = g[libc::REG_RIP as usize] as u64;
+    |                        ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_EFL` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:484:27
+    |
+484 |     regs.rflags = g[libc::REG_EFL as usize] as u64;
+    |                           ^^^^^^^ not found in `libc`
+
+error[E0425]: cannot find value `REG_EFL` in crate `libc`
+   --> crates/pengvin-linux/src/watchpoint.rs:547:36
+    |
+547 |         uc.uc_mcontext.gregs[libc::REG_EFL as usize] |= EFLAGS_RF;
+    |                                    ^^^^^^^ not found in `libc`
+
+error[E0599]: no method named `as_bytes` found for reference `&OsStr` in the current scope
+   --> crates/pengvin-linux/src/crash.rs:132:22
+    |
+132 |     let bytes = path.as_bytes();
+    |                      ^^^^^^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+note: `Bits` defines an item `as_bytes`, perhaps you need to implement it
+   --> crates/pengvin-linux/src/title.rs:17:1
+    |
+ 17 | pub unsafe trait Bits: Copy + 'static {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `as_encoded_bytes` with a similar name
+    |
+132 |     let bytes = path.as_encoded_bytes();
+    |                         ++++++++
+
+error[E0308]: mismatched types
+   --> crates/pengvin-linux/src/crash.rs:364:68
+    |
+364 |         let n = unsafe { libc::read(fd, chunk.as_mut_ptr().cast(), chunk.len()) };
+    |                          ----------                                ^^^^^^^^^^^ expected `u32`, found `usize`
+    |                          |
+    |                          arguments to this function are incorrect
+    |
+note: function defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:560:12
+    |
+560 |     pub fn read(fd: c_int, buf: *mut c_void, count: c_uint) -> c_int;
+    |            ^^^^
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+    |
+364 |         let n = unsafe { libc::read(fd, chunk.as_mut_ptr().cast(), chunk.len().try_into().unwrap()) };
+    |                                                                               ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> crates/pengvin-linux/src/crash.rs:394:64
+    |
+394 |         let n = unsafe { libc::write(fd, data.as_ptr().cast(), data.len()) };
+    |                          -----------                           ^^^^^^^^^^ expected `u32`, found `usize`
+    |                          |
+    |                          arguments to this function are incorrect
+    |
+note: function defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:566:12
+    |
+566 |     pub fn write(fd: c_int, buf: *const c_void, count: c_uint) -> c_int;
+    |            ^^^^^
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+    |
+394 |         let n = unsafe { libc::write(fd, data.as_ptr().cast(), data.len().try_into().unwrap()) };
+    |                                                                          ++++++++++++++++++++
+
+error[E0599]: no method named `as_raw_fd` found for reference `&std::fs::File` in the current scope
+  --> crates/pengvin-linux/src/drm.rs:96:40
+   |
+96 |     let rc = unsafe { libc::ioctl(file.as_raw_fd(), DRM_IOCTL_AMDGPU_INFO as _, &raw const info) };
+   |                                        ^^^^^^^^^
+   |
+help: there is a method `as_raw_handle` with a similar name
+   |
+96 -     let rc = unsafe { libc::ioctl(file.as_raw_fd(), DRM_IOCTL_AMDGPU_INFO as _, &raw const info) };
+96 +     let rc = unsafe { libc::ioctl(file.as_raw_handle(), DRM_IOCTL_AMDGPU_INFO as _, &raw const info) };
+   |
+
+error[E0599]: no method named `as_raw_fd` found for reference `&std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/drm.rs:322:19
+    |
+322 |     let fd = file.as_raw_fd();
+    |                   ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+322 -     let fd = file.as_raw_fd();
+322 +     let fd = file.as_raw_handle();
+    |
+
+error[E0308]: mismatched types
+   --> crates/pengvin-linux/src/fault.rs:97:76
+    |
+ 97 |             unsafe { libc::write(libc::STDERR_FILENO, msg.as_ptr().cast(), msg.len()) };
+    |                      ----------- arguments to this function are incorrect  ^^^^^^^^^ expected `u32`, found `usize`
+    |
+note: function defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:566:12
+    |
+566 |     pub fn write(fd: c_int, buf: *const c_void, count: c_uint) -> c_int;
+    |            ^^^^^
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+    |
+ 97 |             unsafe { libc::write(libc::STDERR_FILENO, msg.as_ptr().cast(), msg.len().try_into().unwrap()) };
+    |                                                                                     ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> crates/pengvin-linux/src/fault.rs:167:68
+    |
+167 |             libc::write(libc::STDERR_FILENO, line.as_ptr().cast(), line.len());
+    |             ----------- arguments to this function are incorrect   ^^^^^^^^^^ expected `u32`, found `usize`
+    |
+note: function defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:566:12
+    |
+566 |     pub fn write(fd: c_int, buf: *const c_void, count: c_uint) -> c_int;
+    |            ^^^^^
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+    |
+167 |             libc::write(libc::STDERR_FILENO, line.as_ptr().cast(), line.len().try_into().unwrap());
+    |                                                                              ++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> crates/pengvin-linux/src/input/pad.rs:659:51
+    |
+659 |             libc::write(fd, stop.as_ptr().cast(), stop.len());
+    |             -----------                           ^^^^^^^^^^ expected `u32`, found `usize`
+    |             |
+    |             arguments to this function are incorrect
+    |
+note: function defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:566:12
+    |
+566 |     pub fn write(fd: c_int, buf: *const c_void, count: c_uint) -> c_int;
+    |            ^^^^^
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+    |
+659 |             libc::write(fd, stop.as_ptr().cast(), stop.len().try_into().unwrap());
+    |                                                             ++++++++++++++++++++
+
+error[E0599]: no method named `as_raw_fd` found for struct `std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:676:28
+    |
+676 |         let fd = self.file.as_raw_fd();
+    |                            ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+676 -         let fd = self.file.as_raw_fd();
+676 +         let fd = self.file.as_raw_handle();
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:695:46
+    |
+695 |         if take_tracked_hid_rumble(self.file.as_raw_fd()) {
+    |                                              ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+695 -         if take_tracked_hid_rumble(self.file.as_raw_fd()) {
+695 +         if take_tracked_hid_rumble(self.file.as_raw_handle()) {
+    |
+
+error[E0599]: no method named `custom_flags` found for mutable reference `&mut OpenOptions` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:709:18
+    |
+707 |             OpenOptions::new()
+708 |                 .write(true)
+709 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                  ^^^^^^^^^^^^ method not found in `&mut OpenOptions`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `OpenOptionsExt` which provides `custom_flags` is implemented but not in scope; perhaps you want to import it
+    |
+  2 + use std::os::windows::fs::OpenOptionsExt;
+    |
+
+error[E0599]: no method named `as_raw_fd` found for reference `&std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:735:35
+    |
+735 |     if unsafe { libc::ioctl(event.as_raw_fd(), EVIOCSFF, &raw mut effect) } < 0 {
+    |                                   ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+735 -     if unsafe { libc::ioctl(event.as_raw_fd(), EVIOCSFF, &raw mut effect) } < 0 {
+735 +     if unsafe { libc::ioctl(event.as_raw_handle(), EVIOCSFF, &raw mut effect) } < 0 {
+    |
+
+error[E0599]: no method named `as_raw_fd` found for reference `&std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:829:24
+    |
+829 |         let fd = event.as_raw_fd();
+    |                        ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+829 -         let fd = event.as_raw_fd();
+829 +         let fd = event.as_raw_handle();
+    |
+
+error[E0599]: no method named `custom_flags` found for mutable reference `&mut OpenOptions` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:931:18
+    |
+928 |             OpenOptions::new()
+929 |                 .read(true)
+930 |                 .write(write)
+931 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                  ^^^^^^^^^^^^ method not found in `&mut OpenOptions`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `OpenOptionsExt` which provides `custom_flags` is implemented but not in scope; perhaps you want to import it
+    |
+  2 + use std::os::windows::fs::OpenOptionsExt;
+    |
+
+error[E0599]: no method named `custom_flags` found for mutable reference `&mut OpenOptions` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:944:18
+    |
+942 |             OpenOptions::new()
+943 |                 .read(true)
+944 |                 .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                  ^^^^^^^^^^^^ method not found in `&mut OpenOptions`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `OpenOptionsExt` which provides `custom_flags` is implemented but not in scope; perhaps you want to import it
+    |
+  2 + use std::os::windows::fs::OpenOptionsExt;
+    |
+
+error[E0599]: no method named `custom_flags` found for mutable reference `&mut OpenOptions` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:957:22
+    |
+955 |                 OpenOptions::new()
+956 |                     .read(true)
+957 |                     .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+    |                      ^^^^^^^^^^^^ method not found in `&mut OpenOptions`
+    |
+    = help: items from traits can only be used if the trait is in scope
+help: trait `OpenOptionsExt` which provides `custom_flags` is implemented but not in scope; perhaps you want to import it
+    |
+  2 + use std::os::windows::fs::OpenOptionsExt;
+    |
+
+error[E0599]: no method named `as_raw_fd` found for struct `std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/input/pad.rs:998:44
+    |
+998 |         if unsafe { libc::ioctl(self.event.as_raw_fd(), eviocgbit(ev, N), bits.as_mut_ptr()) } < 0 {
+    |                                            ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+998 -         if unsafe { libc::ioctl(self.event.as_raw_fd(), eviocgbit(ev, N), bits.as_mut_ptr()) } < 0 {
+998 +         if unsafe { libc::ioctl(self.event.as_raw_handle(), eviocgbit(ev, N), bits.as_mut_ptr()) } < 0 {
+    |
+
+error[E0599]: no method named `as_raw_fd` found for reference `&std::fs::File` in the current scope
+    --> crates/pengvin-linux/src/input/pad.rs:1018:42
+     |
+1018 |         if unsafe { libc::ioctl(touchpad.as_raw_fd(), EVIOCGKEY, keys.as_mut_ptr()) } < 0 {
+     |                                          ^^^^^^^^^
+     |
+help: there is a method `as_raw_handle` with a similar name
+     |
+1018 -         if unsafe { libc::ioctl(touchpad.as_raw_fd(), EVIOCGKEY, keys.as_mut_ptr()) } < 0 {
+1018 +         if unsafe { libc::ioctl(touchpad.as_raw_handle(), EVIOCGKEY, keys.as_mut_ptr()) } < 0 {
+     |
+
+error[E0599]: no method named `custom_flags` found for mutable reference `&mut OpenOptions` in the current scope
+  --> crates/pengvin-linux/src/input/steam.rs:58:14
+   |
+55 |         let input = OpenOptions::new()
+56 |             .read(true)
+57 |             .write(true)
+58 |             .custom_flags(libc::O_NONBLOCK | libc::O_CLOEXEC)
+   |              ^^^^^^^^^^^^ method not found in `&mut OpenOptions`
+   |
+   = help: items from traits can only be used if the trait is in scope
+help: trait `OpenOptionsExt` which provides `custom_flags` is implemented but not in scope; perhaps you want to import it
+   |
+ 1 + use std::os::windows::fs::OpenOptionsExt;
+   |
+
+error[E0599]: no method named `as_raw_fd` found for struct `std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/input/steam.rs:138:44
+    |
+138 |             if unsafe { libc::ioctl(output.as_raw_fd(), HIDIOCSFEATURE_64, gamepad.as_ptr()) } != 64
+    |                                            ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+138 -             if unsafe { libc::ioctl(output.as_raw_fd(), HIDIOCSFEATURE_64, gamepad.as_ptr()) } != 64
+138 +             if unsafe { libc::ioctl(output.as_raw_handle(), HIDIOCSFEATURE_64, gamepad.as_ptr()) } != 64
+    |
+
+error[E0308]: mismatched types
+   --> crates/pengvin-linux/src/mem/dirty/faults.rs:942:73
+    |
+942 |         unsafe { libc::write(libc::STDERR_FILENO, line.as_ptr().cast(), line.len()) };
+    |                  ----------- arguments to this function are incorrect   ^^^^^^^^^^ expected `u32`, found `usize`
+    |
+note: function defined here
+   --> /home/agent/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/src/windows/mod.rs:566:12
+    |
+566 |     pub fn write(fd: c_int, buf: *const c_void, count: c_uint) -> c_int;
+    |            ^^^^^
+help: you can convert a `usize` to a `u32` and panic if the converted value doesn't fit
+    |
+942 |         unsafe { libc::write(libc::STDERR_FILENO, line.as_ptr().cast(), line.len().try_into().unwrap()) };
+    |                                                                                   ++++++++++++++++++++
+
+error[E0599]: no method named `as_raw_fd` found for reference `&std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/mem/host.rs:108:34
+    |
+108 |     if unsafe { libc::ioctl(maps.as_raw_fd(), PROCMAP_QUERY, &raw mut query) } != 0 {
+    |                                  ^^^^^^^^^
+    |
+help: there is a method `as_raw_handle` with a similar name
+    |
+108 -     if unsafe { libc::ioctl(maps.as_raw_fd(), PROCMAP_QUERY, &raw mut query) } != 0 {
+108 +     if unsafe { libc::ioctl(maps.as_raw_handle(), PROCMAP_QUERY, &raw mut query) } != 0 {
+    |
+
+error[E0599]: no method named `into_raw_fd` found for struct `std::fs::File` in the current scope
+   --> crates/pengvin-linux/src/mem/table/stores.rs:584:18
+    |
+584 |         fd: file.into_raw_fd(),
+    |                  ^^^^^^^^^^^
+    |
+help: there is a method `into_raw_handle` with a similar name
+    |
+584 -         fd: file.into_raw_fd(),
+584 +         fd: file.into_raw_handle(),
+    |
+
+error[E0599]: no method named `as_fd` found for struct `UdpSocket` in the current scope
+  --> crates/pengvin-linux/src/net.rs:99:45
+   |
+99 |     let flags = sys::interface_flags(socket.as_fd(), "lo")
+   |                                             ^^^^^ method not found in `UdpSocket`
+
+error[E0599]: no method named `as_fd` found for struct `UdpSocket` in the current scope
+   --> crates/pengvin-linux/src/net.rs:102:41
+    |
+102 |         sys::set_interface_flags(socket.as_fd(), "lo", flags | libc::IFF_UP)
+    |                                         ^^^^^ method not found in `UdpSocket`
+
+error[E0599]: no method named `pre_exec` found for struct `std::process::Command` in the current scope
+  --> crates/pengvin-linux/src/programs.rs:62:21
+   |
+62 |             command.pre_exec(move || {
+   |                     ^^^^^^^^ method not found in `std::process::Command`
+
+error[E0599]: no method named `as_bytes` found for reference `&&OsStr` in the current scope
+   --> crates/pengvin-linux/src/programs.rs:144:25
+    |
+144 |         let bytes = arg.as_bytes();
+    |                         ^^^^^^^^
+    |
+    = help: items from traits can only be used if the trait is implemented and in scope
+note: `Bits` defines an item `as_bytes`, perhaps you need to implement it
+   --> crates/pengvin-linux/src/title.rs:17:1
+    |
+ 17 | pub unsafe trait Bits: Copy + 'static {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `as_encoded_bytes` with a similar name
+    |
+144 |         let bytes = arg.as_encoded_bytes();
+    |                            ++++++++
+
+error[E0599]: no associated function or constant named `from_bytes` found for struct `OsStr` in the current scope
+   --> crates/pengvin-linux/src/programs.rs:165:64
+    |
+165 |     let argv: Vec<&OsStr> = rest.split(|&b| b == 0).map(OsStr::from_bytes).collect();
+    |                                                                ^^^^^^^^^^ associated function or constant not found in `OsStr`
+
+error[E0599]: no method named `pre_exec` found for struct `std::process::Command` in the current scope
+   --> crates/pengvin-linux/src/programs.rs:253:17
+    |
+253 |         command.pre_exec(move || {
+    |                 ^^^^^^^^ method not found in `std::process::Command`
+
+warning: unreachable pattern
+   --> crates/pengvin-linux/src/crash.rs:409:9
+    |
+408 |         SIGBUS => "SIGBUS",
+    |         ------ matches any value
+409 |         SIGILL => "SIGILL",
+    |         ^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> crates/pengvin-linux/src/crash.rs:410:9
+    |
+408 |         SIGBUS => "SIGBUS",
+    |         ------ matches any value
+409 |         SIGILL => "SIGILL",
+410 |         SIGFPE => "SIGFPE",
+    |         ^^^^^^ no value can reach this
+
+warning: unreachable pattern
+   --> crates/pengvin-linux/src/crash.rs:411:9
+    |
+411 |         SIGTRAP => "SIGTRAP",
+    |         ^^^^^^^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/pengvin-linux/src/crash.rs:411:9
+    |
+407 |         SIGSEGV => "SIGSEGV",
+    |         ------- matches some of the same values
+408 |         SIGBUS => "SIGBUS",
+    |         ------ matches some of the same values
+...
+411 |         SIGTRAP => "SIGTRAP",
+    |         ^^^^^^^ collectively making this unreachable
+
+warning: unreachable pattern
+   --> crates/pengvin-linux/src/crash.rs:412:9
+    |
+412 |         _ => "SIG?",
+    |         ^ no value can reach this
+    |
+note: multiple earlier patterns match some of the same values
+   --> crates/pengvin-linux/src/crash.rs:412:9
+    |
+407 |         SIGSEGV => "SIGSEGV",
+    |         ------- matches some of the same values
+408 |         SIGBUS => "SIGBUS",
+    |         ------ matches some of the same values
+...
+412 |         _ => "SIG?",
+    |         ^ collectively making this unreachable
+
+warning: unused variable: `SIGBUS`
+   --> crates/pengvin-linux/src/crash.rs:408:9
+    |
+408 |         SIGBUS => "SIGBUS",
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_SIGBUS`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `SIGTRAP`
+   --> crates/pengvin-linux/src/crash.rs:411:9
+    |
+411 |         SIGTRAP => "SIGTRAP",
+    |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_SIGTRAP`
+
+Some errors have detailed explanations: E0308, E0408, E0422, E0425, E0432, E0433, E0531, E0599.
+For more information about an error, try `rustc --explain E0308`.
+warning: `pengvin-linux` (lib) generated 6 warnings
+error: could not compile `pengvin-linux` (lib) due to 462 previous errors; 6 warnings emitted

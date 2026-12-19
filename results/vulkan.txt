@@ -1,0 +1,5 @@
+llvmpipe (LLVM 19.1.7, 256 bits)   /   10005:0000
+Vulkan 1.4.305   •   34087 MiB local heap
+Missing: address span, buffer size
+
+

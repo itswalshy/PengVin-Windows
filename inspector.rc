@@ -1,0 +1,21 @@
+#include <windows.h>
+1 24 "inspector.manifest"
+100 DIALOGEX 0,0,454,288
+STYLE DS_SETFONT | DS_CENTER | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "PengVIn   /   Windows Inspector"
+FONT 10, "Segoe UI"
+BEGIN
+ LTEXT "P E N G V I N     /     W I N D O W S                                       INSPECTOR    0.1",101,16,13,420,14
+ LTEXT "Hardware and diagnostics",102,16,36,300,18
+ EDITTEXT 110,16,56,422,122,ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+ PUSHBUTTON "&Scan hardware",10,16,188,100,20
+ PUSHBUTTON "&Frame intervals...",11,123,188,100,20
+ PUSHBUTTON "Inspect &PE...",12,230,188,100,20
+ PUSHBUTTON "Save &report...",13,337,188,101,20
+ LTEXT "DISPLAY PROFILE     /     TOML",103,16,224,220,13
+ COMBOBOX 120,16,243,132,85,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ PUSHBUTTON "&Import...",14,155,243,88,20
+ PUSHBUTTON "&Export copy...",15,250,243,100,20
+ PUSHBUTTON "Close",IDCANCEL,357,243,81,20
+ LTEXT "Profile export sets timed presentation and one frame of latency. No game runtime included.",104,16,269,425,12
+END
