@@ -13,10 +13,16 @@ use std::{
 };
 
 #[test]
-#[ignore = "kernel: requires an X11 display and discovers host controller devices"]
+#[ignore = "requires a desktop session and discovers host controller devices"]
 fn controller_startup_waits_for_the_native_window_and_joins_on_exit() {
+    #[cfg(windows)]
+    use slint::winit_030::winit::platform::windows::EventLoopBuilderExtWindows;
+    #[cfg(not(windows))]
     use slint::winit_030::winit::platform::x11::EventLoopBuilderExtX11;
     let mut builder = slint::winit_030::winit::event_loop::EventLoop::<slint::winit_030::SlintEvent>::with_user_event();
+    #[cfg(windows)]
+    builder.with_any_thread(true);
+    #[cfg(not(windows))]
     builder.with_x11().with_any_thread(true);
     slint::BackendSelector::new()
         .backend_name("winit".into())

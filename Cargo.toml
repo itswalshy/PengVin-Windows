@@ -39,6 +39,7 @@ pengvin-shader = { path = "crates/pengvin-shader" }
 pengvin-formats = { path = "crates/pengvin-formats" }
 pengvin-game = { path = "crates/pengvin-game" }
 pengvin-win32 = { path = "crates/pengvin-win32" }
+pengvin-host = { path = "crates/pengvin-host" }
 pengvin-linux = { path = "crates/pengvin-linux" }
 rico = { path = "crates/rico" }
 pengvin-probe = { path = "crates/pengvin-probe" }

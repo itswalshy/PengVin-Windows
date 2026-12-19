@@ -1,6 +1,10 @@
 //! Host snapshots become navigation edges; this module never initializes title input.
 use crate::{AppWindow, ControllerFamily, Ink, Nav};
-use pengvin_linux::input::{self, ControllerState, Controllers};
+use pengvin_host::input::{self, ControllerState};
+#[cfg(windows)]
+use pengvin_host::xinput::Controllers;
+#[cfg(not(windows))]
+use pengvin_linux::input::Controllers;
 use slint::ComponentHandle;
 use slint::winit_030::winit::event::WindowEvent;
 use std::collections::BTreeMap;
@@ -306,6 +310,9 @@ impl ControllerWorker {
                         previous = Some(token);
                     }
                     let pads = pads.get_or_insert_with(Controllers::default);
+                    #[cfg(windows)]
+                    let connected = pads.connected();
+                    #[cfg(not(windows))]
                     let connected: Vec<_> = pads
                         .connected(false)
                         .into_iter()
@@ -314,7 +321,9 @@ impl ControllerWorker {
                     let actions = input.poll(start.elapsed(), &connected);
                     let family = match input.hint_device(&connected) {
                         None => ControllerFamily::Disconnected,
+                        #[cfg(not(windows))]
                         Some(id) if pads.is_sony(id) => ControllerFamily::PlayStation,
+                        #[cfg(not(windows))]
                         Some(id) if pads.is_nintendo(id) => ControllerFamily::Nintendo,
                         _ => ControllerFamily::Xbox,
                     };

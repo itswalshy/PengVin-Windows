@@ -1,0 +1,17 @@
+[package]
+name = "pengvin-host"
+description = "Shared host interfaces and native Windows implementations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_UI_Input_XboxController"] }
+
+[dev-dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_UI_Input_XboxController"] }
+
+[lints]
+workspace = true
