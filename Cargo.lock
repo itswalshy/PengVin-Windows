@@ -4645,6 +4645,7 @@ dependencies = [
  "libdeflater",
  "pengvin-core",
  "pengvin-formats",
+ "pengvin-host",
  "pengvin-linux",
  "pengvin-loader",
  "pengvin-pe",

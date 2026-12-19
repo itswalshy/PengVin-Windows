@@ -1,4 +1,5 @@
 pub mod cpu;
+pub mod cpu_time;
 pub mod input;
 pub mod mem;
 #[cfg(any(windows, test))]

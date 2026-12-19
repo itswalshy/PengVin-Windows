@@ -144,12 +144,8 @@ thread_local! {
 }
 
 pub(crate) fn simulation() {
-    let mut t = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    if unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) } == 0 {
-        let ns = t.tv_sec as u64 * 1_000_000_000 + t.tv_nsec as u64;
+    if let Some(elapsed) = pengvin_host::cpu_time::thread() {
+        let ns = elapsed.as_nanos() as u64;
         let epoch = EPOCH.load(Relaxed);
         let (old, last) = LAST_CPU.replace((epoch, ns));
         if last != 0 && old == epoch {
@@ -218,12 +214,8 @@ pub(crate) fn rendered(width: u32, height: u32, hdr: bool) {
     let first = SEQUENCE.fetch_add(1, Relaxed) == 0;
     if let Some(m) = pengvin_core::measurement::metric("cpu.frame_ms") {
         static PREVIOUS: AtomicU64 = AtomicU64::new(0);
-        let mut t = libc::timespec {
-            tv_sec: 0,
-            tv_nsec: 0,
-        };
-        if unsafe { libc::clock_gettime(libc::CLOCK_PROCESS_CPUTIME_ID, &mut t) } == 0 {
-            let cpu = t.tv_sec as u64 * 1_000_000_000 + t.tv_nsec as u64;
+        if let Some(elapsed) = pengvin_host::cpu_time::process() {
+            let cpu = elapsed.as_nanos() as u64;
             let previous = PREVIOUS.swap(cpu, Relaxed);
             if !first && previous > 0 && cpu >= previous {
                 m.record((cpu - previous) as f64 / 1e6);
