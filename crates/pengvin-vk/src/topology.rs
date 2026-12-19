@@ -1,7 +1,11 @@
 use std::fmt;
 use std::sync::OnceLock;
 
-use pengvin_linux::cpu::{self, CpuSet, Placement, Why};
+use pengvin_host::cpu::{CpuSet, Placement, Why};
+#[cfg(windows)]
+use pengvin_host::cpu;
+#[cfg(not(windows))]
+use pengvin_linux::cpu;
 use pengvin_linux::thread::Class;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
