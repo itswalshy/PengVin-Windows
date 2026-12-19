@@ -11,19 +11,27 @@
   The penguin supremacy
 </p>
 
-## Note
+## Windows 11 x64 fork
 
-Windows is not and will not be supported. Nvidia support will come later.
+Development is in progress. **There is no playable Windows build yet.** The v0.1.x
+Inspector downloads predate the source reset and can only run diagnostics.
 
+See the [Windows compatibility report and test guide](docs/windows.md) for the
+working components, build instructions and current blockers.
 
-## Requirements
+## Upstream Linux edition
+
+The requirements, installer and credits below refer to the original Linux project.
+Its installer and update channel are for Linux only.
+
+### Requirements
 
 - Linux with an AVX2-capable CPU.
 - AMD, RDNA 2, 3 or 4. Currently mostly optimized for RDNA4.
 - Git, [Rustup](https://rustup.rs), a C compiler and glslang.
 - Radicle.
 
-## Install
+### Install
 
 PengVIn's releases are signed by its maintainer and shared over [Radicle](https://radicle.xyz). The installer and the launcher's updates fetch them from there, so you need Radicle even with a Git clone.
 
