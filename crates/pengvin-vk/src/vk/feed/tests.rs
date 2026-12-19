@@ -1603,6 +1603,13 @@ fn a_real_dirty_write_between_scan_and_read_is_caught_by_the_next_flush() {
         }
     }
     let at = mem::reserve(Place::Anywhere, (2 * P) as usize, P as usize, Owner::Title).unwrap();
+    struct Reservation(usize);
+    impl Drop for Reservation {
+        fn drop(&mut self) {
+            mem::release(self.0).expect("release the test pages");
+        }
+    }
+    let _reservation = Reservation(at);
     mem::commit(at, (2 * P) as usize, Access::ReadWrite).unwrap();
     let title = Live(at as u64);
     let card = Rc::new(RefCell::new(Card {
@@ -1628,11 +1635,22 @@ fn a_real_dirty_write_between_scan_and_read_is_caught_by_the_next_flush() {
     };
     feed.flush(&|| (Vec::new(), None), &quiet, &held).unwrap();
     assert_eq!(card.borrow().bytes(T, 1), [3]);
-    assert_eq!(card.borrow().bytes(T + P, 1), [0]);
+    if mem::transact(|table| table.watched(at).is_some()) {
+        // The write happened after the scan. Only the first page was scheduled.
+        assert_eq!(card.borrow().bytes(T + P, 1), [0]);
+    } else {
+        // A kernel without userfaultfd causes Dirty::written to return All.
+        // Verify that refusal independently before expecting both pages now.
+        let refusal = mem::dirty::watch(at, Faults::Afforded).unwrap_err();
+        assert!(matches!(refusal, mem::dirty::Refusal::Kernel(
+            libc::ENOSYS | libc::EPERM | libc::EACCES | libc::ENOENT | libc::EINVAL
+        )), "unexpected watch refusal: {refusal}");
+        eprintln!("testing full-copy fallback after {refusal}");
+        assert_eq!(card.borrow().bytes(T + P, 1), [7]);
+    }
     let held = |then: &mut dyn FnMut(&dyn Title)| then(&title);
     feed.flush(&|| (Vec::new(), None), &quiet, &held).unwrap();
     assert_eq!(card.borrow().bytes(T + P, 1), [7]);
-    mem::release(at).unwrap();
 }
 
 #[test]
