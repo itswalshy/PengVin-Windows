@@ -6,38 +6,16 @@ use serde::{Deserialize, Deserializer, Serialize};
 
 const NAME: &str = "PengVIn";
 
-pub fn home() -> PathBuf {
-    std::env::var_os("HOME")
-        .filter(|home| !home.is_empty())
-        .map_or_else(|| PathBuf::from("/"), PathBuf::from)
-}
-
-fn xdg(variable: &str, fallback: &str) -> PathBuf {
-    std::env::var_os(variable)
-        .map(PathBuf::from)
-        .filter(|base| base.is_absolute())
-        .unwrap_or_else(|| home().join(fallback))
-        .join(NAME)
-}
-
-pub fn config_home() -> PathBuf {
-    xdg("XDG_CONFIG_HOME", ".config")
-}
-
-pub fn data_home() -> PathBuf {
-    xdg("XDG_DATA_HOME", ".local/share")
-}
+#[cfg(windows)]
+#[path = "paths/windows.rs"]
+mod platform;
+#[cfg(not(windows))]
+#[path = "paths/xdg.rs"]
+mod platform;
+pub use platform::{cache_home, config_home, data_home, home, state_home};
 
 pub fn mods() -> PathBuf {
     data_home().join("mods")
-}
-
-pub fn cache_home() -> PathBuf {
-    xdg("XDG_CACHE_HOME", ".cache")
-}
-
-pub fn state_home() -> PathBuf {
-    xdg("XDG_STATE_HOME", ".local/state")
 }
 
 pub fn config_file() -> PathBuf {

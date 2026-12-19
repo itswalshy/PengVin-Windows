@@ -6,6 +6,7 @@ on:
       - '.github/workflows/windows.yml'
       - 'Cargo.*'
       - 'rust-toolchain.toml'
+      - 'crates/pengvin-core/**'
       - 'crates/pengvin-host/**'
       - 'crates/pengvin-gui/**'
       - 'crates/pengvin-probe/**'
@@ -28,8 +29,9 @@ jobs:
           persist-credentials: false
       - name: Use the pinned toolchain
         run: rustup show active-toolchain
-      - name: Exercise Windows clocks, waits, memory and input
-        run: cargo test --locked -p pengvin-host --lib
+      - name: Test native host services, adapter metadata and known folders
+        shell: bash
+        run: cargo test --locked -p pengvin-core -p pengvin-host --lib --config 'profile.dev.package."*".opt-level=0'
       - name: Test launcher navigation and build the desktop lifecycle test
         shell: bash
         run: |
